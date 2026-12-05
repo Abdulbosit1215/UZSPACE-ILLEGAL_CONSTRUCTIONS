@@ -8,6 +8,7 @@ Submission deadline: 6 Dec 2026. Read README.md first (results, audit, constants
 - Tests: `$env:PYTHONPATH=(Get-Location); <venv>\Scripts\python.exe -m pytest -q` (17 should pass).
 - Rebuild the frontend: `cd frontend; npm install; npm run build` (frontend/dist is served by the backend).
 - Rebuild outputs from cached rasters: `python -m backend.pipeline.run_pipeline --outputs-only --skip-tune`.
+- Docker: `docker compose up --build` (target `serve`, no torch; mounts data pack, cache/, outputs/). `--profile pipeline run --rm pipeline` rebuilds cache/. Docker is not installed on this machine, so the image has not been built here; the slim `requirements.txt` was checked in a clean venv.
 - Data pack: set `DATA_PACK_DIR=C:\Users\Abdulbosit\Downloads\uzspace_ch2_new_tashkent_pack\uzspace_ch2_new_tashkent_pack`.
 
 ## Rules for changes

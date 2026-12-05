@@ -1,0 +1,10 @@
+# Extra dependencies for the offline pipeline (weights download, 2.5 m SR, segmentation, outputs/).
+# In Docker, CPU-only torch/torchvision are installed first from the PyTorch CPU index.
+-r requirements.txt
+torch>=2.5.0
+torchvision>=0.20.0
+transformers>=4.46.0
+safetensors>=0.4.5
+huggingface-hub>=0.26.0
+duckdb>=1.1.0
+pytest>=8.3.0

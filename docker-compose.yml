@@ -1,0 +1,34 @@
+# docker compose up --build              web app on http://localhost:8000
+# docker compose --profile pipeline run --rm pipeline
+#                                         rebuild cache/ and outputs/ (CPU, slow)
+#
+# DATA_PACK_HOST: folder of the unpacked Uzspace data pack (the one that contains 01_..., 04_validation/ ...).
+# Set it in a .env file next to this compose file, or leave the default ./data/uzspace_ch2_new_tashkent_pack.
+
+x-data-volumes: &data-volumes
+  - ${DATA_PACK_HOST:-./data/uzspace_ch2_new_tashkent_pack}:/data/pack:ro
+  - ./cache:/app/cache
+  - ./outputs:/app/outputs
+
+services:
+  app:
+    build:
+      context: .
+      target: serve
+    image: cosmonova/construction-change-review:latest
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes: *data-volumes
+    restart: unless-stopped
+
+  pipeline:
+    build:
+      context: .
+      target: pipeline
+    image: cosmonova/construction-change-review:pipeline
+    profiles: ["pipeline"]
+    volumes:
+      - ${DATA_PACK_HOST:-./data/uzspace_ch2_new_tashkent_pack}:/data/pack:ro
+      - ./cache:/app/cache
+      - ./outputs:/app/outputs
+      - ./weights:/app/weights

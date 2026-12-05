@@ -1,0 +1,18 @@
+# Runtime dependencies for the web app (FastAPI backend + built frontend).
+# The app reads the precomputed rasters in cache/; it does not run the neural models,
+# so PyTorch is not needed here. See requirements-pipeline.txt for the offline pipeline.
+fastapi[standard]>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+numpy>=1.26.0,<2.3.0
+pandas>=2.2.0
+scipy>=1.13.0
+scikit-image>=0.24.0
+rasterio>=1.4.0
+geopandas>=1.0.0
+shapely>=2.0.0
+pyproj>=3.6.0
+pyogrio>=0.10.0
+Pillow>=10.4.0
+httpx>=0.27.0
+mercantile>=1.2.1

@@ -207,6 +207,32 @@ To rebuild only `outputs/` from an existing `cache/` (no model inference): `pyth
 .\.venv\Scripts\pytest.exe -v
 ```
 
+### 4. Run with Docker
+
+The image has two targets. `serve` (the default) is the web app on port 8000. It reads the precomputed rasters, so it has no PyTorch and stays small. `pipeline` adds CPU-only PyTorch and runs the full pipeline.
+
+The data pack, `cache/` (about 1.1 GB) and `weights/` are not in Git, so they are mounted as volumes:
+
+| Host folder | In the container | Needed by |
+|---|---|---|
+| unpacked data pack (`DATA_PACK_HOST`, default `./data/uzspace_ch2_new_tashkent_pack`) | `/data/pack` (read-only) | both |
+| `./cache` | `/app/cache` | both (the pipeline writes it) |
+| `./outputs` | `/app/outputs` | both (the pipeline writes it) |
+| `./weights` | `/app/weights` | pipeline |
+
+```powershell
+# 1. Point at the unpacked data pack (or copy it to .\data\uzspace_ch2_new_tashkent_pack)
+"DATA_PACK_HOST=C:/path/to/uzspace_ch2_new_tashkent_pack/uzspace_ch2_new_tashkent_pack" | Out-File -Encoding utf8 .env
+
+# 2. Only if cache\ is empty: build cache\ and outputs\ (CPU, slow; downloads the weights)
+docker compose --profile pipeline run --rm pipeline
+
+# 3. Start the web app on http://localhost:8000
+docker compose up --build -d
+```
+
+Without Compose: `docker build -t cosmonova-ccr .`, then `docker run -p 8000:8000 -v <pack>:/data/pack:ro -v ${PWD}/cache:/app/cache cosmonova-ccr`. If the data pack or cache is missing, `GET /api/health` reports `setup_required` with the reason. Runtime dependencies are in `requirements.txt`; the pipeline adds `requirements-pipeline.txt`.
+
 ---
 
 ## 60-Second Live Demo Walkthrough

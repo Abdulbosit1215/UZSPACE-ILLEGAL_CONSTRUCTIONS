@@ -7,6 +7,7 @@ __pycache__/
 
 # Raw Data Pack & Local Caches (DO NOT COMMIT RAW DATA OR LARGE WEIGHTS)
 uzspace_ch2_new_tashkent_pack/
+data/
 *.zip
 cache/
 weights/

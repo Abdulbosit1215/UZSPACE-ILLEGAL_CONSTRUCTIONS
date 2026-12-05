@@ -1,0 +1,25 @@
+# Large or local-only data: mounted as volumes, never baked into the image
+cache/
+weights/
+data/
+uzspace_ch2_new_tashkent_pack/
+*.zip
+
+# Environments and build output (the frontend is rebuilt inside the image)
+.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+frontend/node_modules/
+frontend/dist/
+
+# Repo and editor files
+.git/
+.gitignore
+.vscode/
+.idea/
+.env
+*.log
+*.bak*
+graphify-out/
