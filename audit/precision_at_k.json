@@ -1,0 +1,55 @@
+{
+ "top10": {
+  "construction": 8,
+  "uncertain": 2,
+  "not_construction": 0,
+  "precision_strict": 0.8,
+  "wilson95_strict": [
+   0.49,
+   0.943
+  ],
+  "precision_excl_uncertain": 1.0,
+  "precision_lenient": 1.0
+ },
+ "top20": {
+  "construction": 13,
+  "uncertain": 6,
+  "not_construction": 1,
+  "precision_strict": 0.65,
+  "wilson95_strict": [
+   0.433,
+   0.819
+  ],
+  "precision_excl_uncertain": 0.929,
+  "precision_lenient": 0.95
+ },
+ "top30": {
+  "construction": 16,
+  "uncertain": 11,
+  "not_construction": 3,
+  "precision_strict": 0.533,
+  "wilson95_strict": [
+   0.361,
+   0.698
+  ],
+  "precision_excl_uncertain": 0.842,
+  "precision_lenient": 0.9
+ },
+ "top50": {
+  "construction": 24,
+  "uncertain": 21,
+  "not_construction": 5,
+  "precision_strict": 0.48,
+  "wilson95_strict": [
+   0.348,
+   0.615
+  ],
+  "precision_excl_uncertain": 0.828,
+  "precision_lenient": 0.9
+ },
+ "ranks_gt50_sample20": {
+  "not_construction": 15,
+  "uncertain": 4,
+  "construction": 1
+ }
+}

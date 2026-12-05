@@ -1,0 +1,17 @@
+metric,value,unit,notes
+candidate_change_sites_count,1985.0,count,Minimum Mapping Unit >= 1000 m2; 8-connected sites inside pilot_boundary.gpkg
+candidate_change_total_area_m2,46438700.0,m2,Computed in EPSG:32642 (WGS 84 / UTM Zone 42N)
+candidate_change_total_area_ha,4643.87,ha,Total area divided by 10000
+diag_supported_detections,7.0,count,Reference=construction_change / Queue=requires_review (inside polygon or <=10m)
+diag_false_positives,0.0,count,Reference=unchanged / Queue=requires_review (inside polygon or <=10m)
+diag_missed_changes,3.0,count,Reference=construction_change / Not flagged
+diag_correctly_unchanged,10.0,count,Reference=unchanged / Not flagged
+diag_uncertain_cases,6.0,count,Reference=uncertain (strictly the 6 points with suggested_label=uncertain)
+extra_sites_tier_A,597.0,count,"Extra (not in template): review tier A, non-field signature (review first); physical-signal triage only"
+extra_sites_tier_B,577.0,count,"Extra (not in template): review tier B, mixed signature; physical-signal triage only"
+extra_sites_tier_C,811.0,count,"Extra (not in template): review tier C, probable harvested/fallow/plowed field (review last); physical-signal triage only"
+extra_sites_cadastre_registered_building,251.0,count,"Extra (not in template): cadastre context (Dec-2026 national cadastre snapshot); context only, not a legal finding"
+extra_sites_cadastre_registered_plot,497.0,count,"Extra (not in template): cadastre context (Dec-2026 national cadastre snapshot); context only, not a legal finding"
+extra_sites_cadastre_agricultural_parcel,779.0,count,"Extra (not in template): cadastre context (Dec-2026 national cadastre snapshot); context only, not a legal finding"
+extra_sites_cadastre_mixed,38.0,count,"Extra (not in template): cadastre context (Dec-2026 national cadastre snapshot); context only, not a legal finding"
+extra_sites_cadastre_no_parcel,420.0,count,"Extra (not in template): cadastre context (Dec-2026 national cadastre snapshot); context only, not a legal finding"

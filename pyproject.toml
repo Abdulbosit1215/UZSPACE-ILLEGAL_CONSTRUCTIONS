@@ -1,0 +1,33 @@
+[project]
+name = "new-tashkent-change-queue"
+version = "1.0.0"
+description = "Construction Change Review Queue — Sentinel-2 + ESA OpenSR 2.5m Super-Resolution + Pretrained Bi-Temporal Change Detection for New Tashkent"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fastapi[standard]>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "numpy>=1.26.0,<2.3.0",
+    "scipy>=1.13.0",
+    "scikit-image>=0.24.0",
+    "rasterio>=1.4.0",
+    "geopandas>=1.0.0",
+    "shapely>=2.0.0",
+    "pyproj>=3.6.0",
+    "pyogrio>=0.10.0",
+    "Pillow>=10.4.0",
+    "torch>=2.5.0",
+    "torchvision>=0.20.0",
+    "transformers>=4.46.0",
+    "safetensors>=0.4.5",
+    "huggingface-hub>=0.26.0",
+    "httpx>=0.27.0",
+    "pytest>=8.3.0",
+]
+
+[tool.fastapi]
+entrypoint = "backend.app:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,276 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/*
+  COSMONOVA design tokens.
+  Chrome is monochrome (silver on black, taken from the team logo).
+  Colour is reserved for data: tiers, review status, diagnostics.
+  The one interactive accent is "glint", the cool highlight on the logo's ring.
+  Mirror any change here in src/brand.ts (Leaflet needs literal hex values).
+*/
+@theme {
+  --font-sans: 'Archivo', system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Archivo', system-ui, sans-serif;
+  /* Numbers use Archivo's tabular figures, not a monospace face */
+  --font-mono: 'Archivo', system-ui, sans-serif;
+  --font-code: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  --color-void: #000000;
+  --color-panel: #0c0f13;
+  --color-raised: #12161b;
+  --color-raised-2: #181d23;
+  --color-line: #222830;
+  --color-line-strong: #323a45;
+
+  --color-ink: #eceef1;
+  --color-ink-2: #b9c0c9;
+  --color-ink-3: #838d99;
+  --color-ink-4: #5b6571;
+
+  --color-glint: #9cc3ff;
+  --color-glint-strong: #c7ddff;
+
+  --color-tier-a: #3fb96b;
+  --color-tier-a-ink: #86dca2;
+  --color-review: #e5a00d;
+  --color-review-deep: #b97d06;
+  --color-danger: #e5484d;
+  --color-danger-ink: #ff9aa0;
+  --color-info: #38bdf8;
+  --color-uncertain: #a78bfa;
+  --color-cadastre: #4ea7fc;
+  --color-cadastre-ink: #8cc4ff;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.45;
+    font-variation-settings: 'wdth' 100;
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-glint) 35%, transparent);
+  }
+
+  button,
+  select,
+  input,
+  a {
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
+  }
+
+  button:not(:disabled),
+  a,
+  select,
+  label {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-glint);
+    outline-offset: 2px;
+  }
+
+  code,
+  kbd {
+    font-family: var(--font-code);
+    font-size: 0.92em;
+  }
+}
+
+@utility font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: 0;
+}
+
+@utility font-code {
+  font-family: var(--font-code);
+}
+
+/* Expanded width echoes the wide lettering of the COSMONOVA wordmark */
+@utility font-display {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: 0.01em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Floating panel over the map */
+.cn-panel {
+  background-color: color-mix(in srgb, var(--color-panel) 94%, transparent);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+}
+
+.cn-card {
+  background-color: var(--color-raised);
+  border: 1px solid var(--color-line);
+}
+
+/* The one metallic surface: primary actions, like the logo's chrome ring */
+.cn-chrome {
+  color: #05070a;
+  background: linear-gradient(180deg, #f4f6f8 0%, #c9d0d8 55%, #aeb7c2 100%);
+  border: 1px solid #e6eaef;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.cn-chrome:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #d7dde4 55%, #bcc4ce 100%);
+}
+
+/* Range sliders */
+input[type='range'].cn-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-line-strong);
+  outline: none;
+}
+
+input[type='range'].cn-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  border: 2px solid var(--color-void);
+  box-shadow: 0 0 0 1px var(--color-ink-3);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+input[type='range'].cn-slider::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 1px var(--color-glint);
+  transform: scale(1.1);
+}
+
+input[type='range'].cn-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  border: 2px solid var(--color-void);
+  box-shadow: 0 0 0 1px var(--color-ink-3);
+  cursor: pointer;
+}
+
+/* Leaflet theme overrides */
+.leaflet-container {
+  background: var(--color-void) !important;
+  font-family: var(--font-sans) !important;
+}
+
+.leaflet-bar {
+  border: 1px solid var(--color-line) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+
+.leaflet-bar a {
+  background-color: color-mix(in srgb, var(--color-panel) 94%, transparent) !important;
+  color: var(--color-ink) !important;
+  border-bottom: 1px solid var(--color-line) !important;
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 28px !important;
+}
+
+.leaflet-bar a:hover {
+  background-color: var(--color-raised-2) !important;
+  color: var(--color-ink) !important;
+}
+
+.leaflet-control-scale-line {
+  background: color-mix(in srgb, var(--color-panel) 90%, transparent) !important;
+  border: 1px solid var(--color-line-strong) !important;
+  border-top: none !important;
+  color: var(--color-ink-2) !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px !important;
+  padding: 2px 6px !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(0, 0, 0, 0.78) !important;
+  color: var(--color-ink-3) !important;
+  font-size: 10px !important;
+  border-top-left-radius: 6px;
+  padding: 2px 8px !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--color-ink-2) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--color-panel) !important;
+  color: var(--color-ink) !important;
+  border: 1px solid var(--color-line-strong) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--color-panel) !important;
+}
+
+.leaflet-tooltip {
+  background: color-mix(in srgb, var(--color-panel) 96%, transparent) !important;
+  color: var(--color-ink) !important;
+  border: 1px solid var(--color-line-strong) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  padding: 6px 9px !important;
+  font-family: var(--font-sans) !important;
+}
+
+/* Thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

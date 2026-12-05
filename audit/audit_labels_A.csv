@@ -1,0 +1,51 @@
+site_id,priority_rank,area_m2,lat,lon,band,label,note,labeler,set
+CHG-0001,1,1091500.0,41.204116,69.429083,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0002,2,7225800.0,41.289999,69.465414,1-20,construction,large graded zone with road grid next to settlement (real large-scale earthworks),claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0003,3,571600.0,41.210263,69.384749,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0004,4,515700.0,41.258279,69.500642,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0005,5,489900.0,41.340194,69.542622,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0006,6,503900.0,41.166715,69.355111,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0007,7,423800.0,41.235752,69.470399,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0008,8,406100.0,41.177919,69.372816,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0009,9,328700.0,41.213928,69.365684,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0010,10,471300.0,41.225007,69.430949,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0011,11,376800.0,41.273031,69.495143,1-20,uncertain,linear pale corridors crossing fields (possible road/utility corridor),claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0012,12,411600.0,41.164786,69.366842,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0013,13,353400.0,41.330556,69.561543,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0014,14,270000.0,41.278695,69.583965,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0015,15,404700.0,41.1801,69.419626,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0016,16,321200.0,41.241683,69.495204,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0017,17,347000.0,41.342469,69.601566,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0018,18,249400.0,41.303875,69.507082,1-20,uncertain,cleared land with tracks next to village,claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0019,19,211000.0,41.166169,69.435451,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0020,20,229300.0,41.266608,69.578365,1-20,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0034,34,228500.0,41.307974,69.496661,21-100,uncertain,pale cleared strips with tracks,claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0037,37,185800.0,41.232213,69.418826,21-100,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0042,42,163600.0,41.349535,69.602408,21-100,uncertain,"bare grey land, unclear",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0044,44,192300.0,41.167973,69.410251,21-100,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0050,50,201900.0,41.324838,69.532637,21-100,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0054,54,134200.0,41.309335,69.450559,21-100,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0056,56,111900.0,41.195011,69.431051,21-100,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0082,82,98500.0,41.28487,69.441135,21-100,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0091,91,77400.0,41.265458,69.591965,21-100,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0098,98,109000.0,41.25061,69.471579,21-100,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0132,132,313700.0,41.310556,69.413294,101-500,uncertain,cleared ground near airport/settlement edge,claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0158,158,53800.0,41.204642,69.539652,101-500,uncertain,strip beside existing solar array,claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0180,180,54800.0,41.19749,69.60137,101-500,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0208,208,46100.0,41.282581,69.494677,101-500,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0214,214,47700.0,41.164687,69.39682,101-500,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0263,263,72900.0,41.221752,69.355528,101-500,uncertain,flattened bare land near facility,claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0337,337,62500.0,41.277619,69.429265,101-500,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0343,343,69300.0,41.211229,69.417737,101-500,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0384,384,12400.0,41.36004,69.496399,101-500,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0407,407,19200.0,41.351145,69.587242,101-500,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0554,554,23400.0,41.175429,69.41602,501+,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0572,572,9900.0,41.196049,69.48681,501+,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-0956,956,1900.0,41.241409,69.463696,501+,uncertain,small bright roof-like object at village edge,claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-1040,1040,1700.0,41.278963,69.454648,501+,uncertain,tiny patch inside village,claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-1152,1152,1500.0,41.17713,69.487445,501+,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-1186,1186,1000.0,41.276932,69.488605,501+,uncertain,edge of a new pale pad/yard,claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-1216,1216,3900.0,41.279447,69.396917,501+,uncertain,"tiny, bright sandy area",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-1243,1243,1000.0,41.360105,69.423709,501+,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-1324,1324,3300.0,41.219874,69.618516,501+,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit
+CHG-1439,1439,1200.0,41.162693,69.552777,501+,not_construction,"harvested/fallow/plowed field or natural bare ground, field-edge sliver",claude_visual_S2_10m_2023_vs_2025 (NOT expert verified),A_development_audit

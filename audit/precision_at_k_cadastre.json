@@ -1,0 +1,29 @@
+{
+  "top20": {
+    "k": 20,
+    "construction": 14,
+    "uncertain": 5,
+    "not_construction": 1,
+    "unlabelled": 0,
+    "strict": 0.7,
+    "strict_wilson95": [
+      0.48,
+      0.85
+    ],
+    "lenient": 0.95
+  },
+  "top50": {
+    "k": 50,
+    "construction": 29,
+    "uncertain": 17,
+    "not_construction": 4,
+    "unlabelled": 0,
+    "strict": 0.58,
+    "strict_wilson95": [
+      0.44,
+      0.71
+    ],
+    "lenient": 0.92
+  },
+  "note": "Labels are AI visual labels (Sentinel-2 10 m), partly carried over by location from earlier sets; labeler saw queue order. Cadastre-aware queue (v3). Not tuned on the 26 validation points."
+}

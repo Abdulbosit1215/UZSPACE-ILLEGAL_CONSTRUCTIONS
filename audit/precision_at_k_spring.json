@@ -1,0 +1,55 @@
+{
+ "top10": {
+  "construction": 8,
+  "uncertain": 2,
+  "not_construction": 0,
+  "precision_strict": 0.8,
+  "wilson95": [
+   0.49,
+   0.943
+  ],
+  "precision_excl_uncertain": 1.0
+ },
+ "top20": {
+  "construction": 15,
+  "uncertain": 3,
+  "not_construction": 2,
+  "precision_strict": 0.75,
+  "wilson95": [
+   0.531,
+   0.888
+  ],
+  "precision_excl_uncertain": 0.882
+ },
+ "top30": {
+  "construction": 20,
+  "uncertain": 6,
+  "not_construction": 4,
+  "precision_strict": 0.667,
+  "wilson95": [
+   0.488,
+   0.808
+  ],
+  "precision_excl_uncertain": 0.833
+ },
+ "top50": {
+  "construction": 30,
+  "uncertain": 16,
+  "not_construction": 4,
+  "precision_strict": 0.6,
+  "wilson95": [
+   0.462,
+   0.724
+  ],
+  "precision_excl_uncertain": 0.882
+ },
+ "tail_sample12": {
+  "not_construction": 7,
+  "uncertain": 3,
+  "construction": 2
+ },
+ "top50_tiers": {
+  "A": 50
+ },
+ "note": "top-50 labels: carried over by location from audit sets A/B where the same site existed, new ones labelled in set C; all labels Claude-visual."
+}

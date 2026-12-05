@@ -1,0 +1,34 @@
+priority_rank,band,site_id,area_m2,lat,lon,review_tier,ag_likelihood,label,note,labeler,set
+3,top50_new,CHG-0003,130300.0,41.303932,69.374608,A,0.028,construction,"airport-apron area, new roofed building",claude_visual_S2_10m,C
+9,top50_new,CHG-0009,48500.0,41.320804,69.419034,A,0.008,construction,new dark basin/pool and white roofs,claude_visual_S2_10m,C
+10,top50_new,CHG-0010,38000.0,41.325102,69.426052,A,0.005,construction,stadium complex roof,claude_visual_S2_10m,C
+11,top50_new,CHG-0011,50500.0,41.346505,69.435455,A,0.018,construction,new rows of long white roofs on bare land,claude_visual_S2_10m,C
+12,top50_new,CHG-0012,25700.0,41.322307,69.426691,A,0.003,construction,stadium,claude_visual_S2_10m,C
+14,top50_new,CHG-0014,21700.0,41.324416,69.428915,A,0.004,construction,stadium white roof,claude_visual_S2_10m,C
+17,top50_new,CHG-0017,109800.0,41.296927,69.420732,A,0.012,not_construction,riverbed,claude_visual_S2_10m,C
+18,top50_new,CHG-0018,64100.0,41.32445,69.431723,A,0.013,construction,new small white buildings and graded land,claude_visual_S2_10m,C
+19,top50_new,CHG-0019,133300.0,41.272287,69.50045,A,0.067,uncertain,"tan graded patch among green fields (13 ha), could be cleared or harvested land",claude_visual_S2_10m,C
+22,top50_new,CHG-0022,16400.0,41.323441,69.424607,A,0.003,construction,new white roof beside stadium,claude_visual_S2_10m,C
+28,top50_new,CHG-0028,15400.0,41.199416,69.558751,A,0.016,construction,new white roof,claude_visual_S2_10m,C
+32,top50_new,CHG-0032,12600.0,41.256738,69.424772,A,0.019,uncertain,"small structures near stadium, faint",claude_visual_S2_10m,C
+37,top50_new,CHG-0037,17000.0,41.358647,69.403495,A,0.151,construction,new structure in park,claude_visual_S2_10m,C
+38,top50_new,CHG-0038,45600.0,41.29475,69.424958,A,0.031,uncertain,graded tan area / quarry-like,claude_visual_S2_10m,C
+39,top50_new,CHG-0039,27300.0,41.321392,69.430448,A,0.012,uncertain,cleared land beside stadium,claude_visual_S2_10m,C
+40,top50_new,CHG-0040,18300.0,41.300257,69.339768,A,0.021,uncertain,dark cleared patch in urban area,claude_visual_S2_10m,C
+44,top50_new,CHG-0044,11300.0,41.332191,69.382478,A,0.025,uncertain,cleared lot beside new white building,claude_visual_S2_10m,C
+45,top50_new,CHG-0045,7400.0,41.229183,69.369826,A,0.004,construction,new white roof,claude_visual_S2_10m,C
+47,top50_new,CHG-0047,13200.0,41.328942,69.37045,A,0.114,uncertain,small cleared lot,claude_visual_S2_10m,C
+49,top50_new,CHG-0049,8900.0,41.251995,69.440258,A,0.008,construction,new white roof,claude_visual_S2_10m,C
+50,top50_new,CHG-0050,37800.0,41.322124,69.451005,A,0.034,uncertain,riverbed terrace,claude_visual_S2_10m,C
+64,51-100,CHG-0064,34300.0,41.355582,69.506407,A,0.078,construction,"large grey patterned array (solar PV), strip of polygon",claude_visual_S2_10m,C
+67,51-100,CHG-0067,5100.0,41.185092,69.433668,A,0.026,uncertain,pale patch beside buildings,claude_visual_S2_10m,C
+93,51-100,CHG-0093,13300.0,41.34264,69.456525,A,0.251,uncertain,bare pad in settlement,claude_visual_S2_10m,C
+154,101-300,CHG-0154,4900.0,41.301865,69.561775,A,0.116,not_construction,bare strip in yard,claude_visual_S2_10m,C
+170,101-300,CHG-0170,2200.0,41.273407,69.435446,A,0.05,construction,small new white roof,claude_visual_S2_10m,C
+227,101-300,CHG-0227,117000.0,41.310365,69.390654,A,0.201,uncertain,"airport apron, faint change",claude_visual_S2_10m,C
+328,301-800,CHG-0328,1000.0,41.311527,69.365751,A,0.096,not_construction,tiny strip along road,claude_visual_S2_10m,C
+497,301-800,CHG-0497,1100.0,41.292725,69.372275,A,0.123,not_construction,tiny speck on bare lot,claude_visual_S2_10m,C
+755,301-800,CHG-0755,38500.0,41.302277,69.435519,C,0.911,not_construction,harvested tan field,claude_visual_S2_10m,C
+1403,801-1985,CHG-1403,74100.0,41.166233,69.507748,C,0.976,not_construction,field,claude_visual_S2_10m,C
+1906,801-1985,CHG-1906,3000.0,41.232043,69.42837,C,0.974,not_construction,dark moisture patch in field,claude_visual_S2_10m,C
+1956,801-1985,CHG-1956,1400.0,41.339909,69.416467,C,0.968,not_construction,speck near buildings,claude_visual_S2_10m,C

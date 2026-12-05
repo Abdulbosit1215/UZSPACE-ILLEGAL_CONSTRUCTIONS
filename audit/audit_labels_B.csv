@@ -1,0 +1,71 @@
+priority_rank,band,site_id,area_m2,lat,lon,review_tier,ag_likelihood,label,note,labeler,set
+1,top50,CHG-0001,68800.0,41.203827,69.340343,A,0.0,construction,new bright roofs on former bare/field land,claude_visual_S2_10m,B
+2,top50,CHG-0002,109100.0,41.345169,69.431382,A,0.006,construction,new elongated roofs/greenhouses next to settlement,claude_visual_S2_10m,B
+3,top50,CHG-0003,53400.0,41.329489,69.382224,A,0.005,construction,cleared graded pad beside new blocks,claude_visual_S2_10m,B
+4,top50,CHG-0004,154000.0,41.34573,69.373951,A,0.117,construction,large construction site with structures,claude_visual_S2_10m,B
+5,top50,CHG-0005,582900.0,41.322867,69.421258,A,0.005,construction,new stadium/arena complex,claude_visual_S2_10m,B
+6,top50,CHG-0006,79700.0,41.177454,69.555286,A,0.01,construction,new circular white structure in desert,claude_visual_S2_10m,B
+7,top50,CHG-0007,127000.0,41.331219,69.428183,A,0.008,construction,rows of new long roofs on bare land,claude_visual_S2_10m,B
+8,top50,CHG-0008,72200.0,41.324714,69.408842,A,0.004,uncertain,"graded bare land, no clear structure",claude_visual_S2_10m,B
+9,top50,CHG-0009,186000.0,41.288811,69.423308,A,0.018,uncertain,"gravel/river-terrace excavation, ambiguous",claude_visual_S2_10m,B
+10,top50,CHG-0010,94500.0,41.278216,69.388074,A,0.009,construction,large new warehouse roof,claude_visual_S2_10m,B
+11,top50,CHG-0011,35400.0,41.328274,69.368175,A,0.002,construction,new pool/buildings in urban block,claude_visual_S2_10m,B
+12,top50,CHG-0012,67000.0,41.254495,69.42225,A,0.041,uncertain,bare strips next to green plots; could be sports field works or field tracks,claude_visual_S2_10m,B
+13,top50,CHG-0013,985100.0,41.31856,69.39118,A,0.002,uncertain,airport perimeter mega-blob (98 ha); mixed,claude_visual_S2_10m,B
+14,top50,CHG-0014,383800.0,41.348132,69.500552,A,0.04,construction,large graded area with new rectangular pad,claude_visual_S2_10m,B
+15,top50,CHG-0015,20500.0,41.223584,69.374388,A,0.003,construction,new white warehouse roof beside greenhouses,claude_visual_S2_10m,B
+16,top50,CHG-0016,321700.0,41.297457,69.423543,A,0.01,uncertain,riverbed/quarry-like surface change,claude_visual_S2_10m,B
+17,top50,CHG-0017,60000.0,41.195076,69.571296,A,0.01,not_construction,"pond dried out, bare lakebed",claude_visual_S2_10m,B
+18,top50,CHG-0018,17000.0,41.262233,69.343451,A,0.0,construction,new white roof replacing grey slab,claude_visual_S2_10m,B
+19,top50,CHG-0019,32000.0,41.298709,69.524302,A,0.051,uncertain,tan rectangular pad inside green fields; harvest or cleared pad,claude_visual_S2_10m,B
+20,top50,CHG-0020,27500.0,41.242252,69.367453,A,0.001,construction,new tall white blocks with shadows,claude_visual_S2_10m,B
+21,top50,CHG-0021,39500.0,41.272944,69.401893,A,0.004,not_construction,"riverbed/vegetation clearing, no structures",claude_visual_S2_10m,B
+22,top50,CHG-0022,22400.0,41.244225,69.370269,A,0.0,construction,new white building blocks,claude_visual_S2_10m,B
+23,top50,CHG-0023,255800.0,41.315945,69.441584,A,0.012,uncertain,river terrace surface change,claude_visual_S2_10m,B
+24,top50,CHG-0024,204900.0,41.324731,69.452337,A,0.015,not_construction,dry channel/riverbed shift,claude_visual_S2_10m,B
+25,top50,CHG-0025,17600.0,41.342641,69.456286,A,0.01,uncertain,roof/pad change on existing building,claude_visual_S2_10m,B
+26,top50,CHG-0026,16200.0,41.244284,69.476546,A,0.001,construction,new large white roof,claude_visual_S2_10m,B
+27,top50,CHG-0027,121500.0,41.303874,69.364753,A,0.005,uncertain,"airport apron area, faint change",claude_visual_S2_10m,B
+28,top50,CHG-0028,140700.0,41.200307,69.560786,A,0.047,construction,new dark-roof building and graded area,claude_visual_S2_10m,B
+29,top50,CHG-0029,28900.0,41.309407,69.3523,A,0.015,uncertain,"pale graded patch, unclear",claude_visual_S2_10m,B
+30,top50,CHG-0030,38700.0,41.271031,69.381763,A,0.007,uncertain,cleared land near industrial yard,claude_visual_S2_10m,B
+31,top50,CHG-0031,12700.0,41.334392,69.39737,A,0.002,construction,small new white pad/building,claude_visual_S2_10m,B
+32,top50,CHG-0032,92400.0,41.314665,69.469353,A,0.055,not_construction,harvested crop field (green to tan rectangle),claude_visual_S2_10m,B
+33,top50,CHG-0033,29500.0,41.322129,69.388035,A,0.012,not_construction,road-interchange edge strip,claude_visual_S2_10m,B
+34,top50,CHG-0034,16000.0,41.330431,69.445983,A,0.004,uncertain,bare strip beside apartments,claude_visual_S2_10m,B
+35,top50,CHG-0035,41300.0,41.323949,69.445043,A,0.034,uncertain,"cleared lot, unclear",claude_visual_S2_10m,B
+36,top50,CHG-0036,22400.0,41.323036,69.399213,A,0.002,uncertain,"pale strip along road, unclear",claude_visual_S2_10m,B
+37,top50,CHG-0037,14600.0,41.189866,69.577332,A,0.003,construction,new roofs on bare ground,claude_visual_S2_10m,B
+38,top50,CHG-0038,118000.0,41.219799,69.374724,A,0.134,construction,new white roof among greenhouses/fields,claude_visual_S2_10m,B
+39,top50,CHG-0039,7554400.0,41.289998,69.465832,A,0.16,uncertain,755 ha mega-blob around airport site and fields,claude_visual_S2_10m,B
+40,top50,CHG-0040,21600.0,41.264296,69.375397,A,0.001,construction,new building/pit with shadows,claude_visual_S2_10m,B
+41,top50,CHG-0041,631500.0,41.307281,69.36961,A,0.005,uncertain,"63 ha airport apron/cleared land, mixed",claude_visual_S2_10m,B
+42,top50,CHG-0042,385600.0,41.273127,69.49377,A,0.174,uncertain,"tan linear strips in fields, tracks or roads",claude_visual_S2_10m,B
+43,top50,CHG-0043,10600.0,41.319818,69.364722,A,0.0,construction,new white roof,claude_visual_S2_10m,B
+44,top50,CHG-0044,36300.0,41.279601,69.363901,A,0.0,construction,construction lot with graded white surface,claude_visual_S2_10m,B
+45,top50,CHG-0045,7900.0,41.35414,69.349074,A,0.0,construction,new white roof,claude_visual_S2_10m,B
+46,top50,CHG-0046,37300.0,41.313433,69.483979,A,0.186,uncertain,"tan strip in fields, unclear",claude_visual_S2_10m,B
+47,top50,CHG-0047,66100.0,41.251377,69.358791,A,0.06,uncertain,bare strip along canal beside industrial roofs,claude_visual_S2_10m,B
+48,top50,CHG-0048,15500.0,41.197361,69.377399,A,0.03,uncertain,"tan apron next to long building, unclear",claude_visual_S2_10m,B
+49,top50,CHG-0049,59300.0,41.307691,69.382216,A,0.009,uncertain,"graded track on pale desert, unclear",claude_visual_S2_10m,B
+50,top50,CHG-0050,6100.0,41.338244,69.403489,A,0.004,construction,new small white roof,claude_visual_S2_10m,B
+60,51-100,CHG-0060,31100.0,41.246001,69.349513,A,0.015,uncertain,bare strip beside rail embankment,claude_visual_S2_10m,B
+63,51-100,CHG-0063,172100.0,41.162125,69.408188,A,0.209,not_construction,harvested field,claude_visual_S2_10m,B
+69,51-100,CHG-0069,18400.0,41.280375,69.414655,A,0.024,not_construction,canal/field edge,claude_visual_S2_10m,B
+87,51-100,CHG-0087,6700.0,41.259685,69.352271,A,0.003,not_construction,roof repainted blue on existing building,claude_visual_S2_10m,B
+91,51-100,CHG-0091,188600.0,41.347723,69.490927,A,0.07,construction,large grey patterned array (solar PV) on former brown land,claude_visual_S2_10m,B
+154,101-300,CHG-0154,48800.0,41.301168,69.406127,A,0.322,not_construction,harvested fields,claude_visual_S2_10m,B
+158,101-300,CHG-0158,178500.0,41.215133,69.489994,B,0.511,not_construction,harvested/plowed fields,claude_visual_S2_10m,B
+172,101-300,CHG-0172,44400.0,41.222464,69.605774,B,0.547,not_construction,harvested fields,claude_visual_S2_10m,B
+249,101-300,CHG-0249,1300.0,41.187328,69.437976,A,0.001,uncertain,tiny 0.13 ha bright pixel near building,claude_visual_S2_10m,B
+259,101-300,CHG-0259,1300.0,41.31624,69.531611,A,0.0,uncertain,"tiny 0.13 ha, unclear",claude_visual_S2_10m,B
+350,301-800,CHG-0350,332600.0,41.251693,69.448551,B,0.517,not_construction,harvested strip field,claude_visual_S2_10m,B
+423,301-800,CHG-0423,3500.0,41.1841,69.43396,A,0.036,uncertain,"bare lot, unclear",claude_visual_S2_10m,B
+575,301-800,CHG-0575,1700.0,41.220266,69.500769,A,0.134,not_construction,riverbank,claude_visual_S2_10m,B
+637,301-800,CHG-0637,1100.0,41.303938,69.424958,A,0.005,not_construction,riverbed vegetation,claude_visual_S2_10m,B
+715,301-800,CHG-0715,1400.0,41.295144,69.415704,A,0.021,not_construction,riverbed,claude_visual_S2_10m,B
+1212,801-2136,CHG-1212,1300.0,41.279473,69.616212,A,0.359,not_construction,field,claude_visual_S2_10m,B
+1756,801-2136,CHG-1756,4800.0,41.212475,69.52081,B,0.591,not_construction,field/soil,claude_visual_S2_10m,B
+1794,801-2136,CHG-1794,1300.0,41.240002,69.602297,B,0.467,not_construction,field,claude_visual_S2_10m,B
+2024,801-2136,CHG-2024,1100.0,41.226133,69.55701,C,0.756,not_construction,field,claude_visual_S2_10m,B
+2036,801-2136,CHG-2036,1000.0,41.191783,69.504964,B,0.547,not_construction,field,claude_visual_S2_10m,B

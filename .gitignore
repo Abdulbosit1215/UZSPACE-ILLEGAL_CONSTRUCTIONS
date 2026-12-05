@@ -1,0 +1,33 @@
+# Python & Virtual Environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Raw Data Pack & Local Caches (DO NOT COMMIT RAW DATA OR LARGE WEIGHTS)
+uzspace_ch2_new_tashkent_pack/
+*.zip
+cache/
+weights/
+.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local tooling output
+graphify-out/
+
+server.log
+server.err.log
+
+server.log
+server.err.log
+_run.log

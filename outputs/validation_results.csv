@@ -1,0 +1,27 @@
+point_id,suggested_label,model_output,category
+VAL-01,construction_change,requires_review,Supported detections
+VAL-02,construction_change,not_flagged,Missed changes
+VAL-03,construction_change,not_flagged,Missed changes
+VAL-04,construction_change,requires_review,Supported detections
+VAL-05,construction_change,requires_review,Supported detections
+VAL-06,construction_change,not_flagged,Missed changes
+VAL-07,construction_change,requires_review,Supported detections
+VAL-08,construction_change,requires_review,Supported detections
+VAL-09,construction_change,requires_review,Supported detections
+VAL-10,construction_change,requires_review,Supported detections
+VAL-11,unchanged,not_flagged,Correctly unchanged
+VAL-12,unchanged,not_flagged,Correctly unchanged
+VAL-13,unchanged,not_flagged,Correctly unchanged
+VAL-14,unchanged,not_flagged,Correctly unchanged
+VAL-15,unchanged,not_flagged,Correctly unchanged
+VAL-16,unchanged,not_flagged,Correctly unchanged
+VAL-17,unchanged,not_flagged,Correctly unchanged
+VAL-18,unchanged,not_flagged,Correctly unchanged
+VAL-19,unchanged,not_flagged,Correctly unchanged
+VAL-20,unchanged,not_flagged,Correctly unchanged
+VAL-21,uncertain,not_flagged,Uncertain cases
+VAL-22,uncertain,not_flagged,Uncertain cases
+VAL-23,uncertain,not_flagged,Uncertain cases
+VAL-24,uncertain,not_flagged,Uncertain cases
+VAL-25,uncertain,not_flagged,Uncertain cases
+VAL-26,uncertain,not_flagged,Uncertain cases

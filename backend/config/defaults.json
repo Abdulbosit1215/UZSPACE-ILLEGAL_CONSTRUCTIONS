@@ -1,0 +1,130 @@
+{
+  "model_mode": "hybrid",
+  "prob_threshold": 0.7,
+  "soil_suppression": 0.5,
+  "field_penalty": 0.15,
+  "mmu_m2": 1000.0,
+  "weight_btc": 0.4,
+  "weight_siamunet_sr": 0.0,
+  "weight_spectral": 0.6,
+  "tuned_on": "04_validation/dev_examples.gpkg (8 development points strictly; 26 validation points untouched)",
+  "dev_evaluation": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 2,
+    "tn": 3,
+    "unc_flagged": 0,
+    "unc_total": 1,
+    "f1": 0.6667,
+    "site_count": 1985,
+    "total_changed_pixels": 464387,
+    "per_point": [
+      {
+        "label": "construction_change",
+        "flagged": false,
+        "score_at_point": 0.3246
+      },
+      {
+        "label": "construction_change",
+        "flagged": false,
+        "score_at_point": 0.3597
+      },
+      {
+        "label": "construction_change",
+        "flagged": true,
+        "score_at_point": 0.7183
+      },
+      {
+        "label": "construction_change",
+        "flagged": true,
+        "score_at_point": 0.9029
+      },
+      {
+        "label": "unchanged",
+        "flagged": false,
+        "score_at_point": 0.0009
+      },
+      {
+        "label": "unchanged",
+        "flagged": false,
+        "score_at_point": 0.1073
+      },
+      {
+        "label": "unchanged",
+        "flagged": false,
+        "score_at_point": 0.0004
+      },
+      {
+        "label": "uncertain",
+        "flagged": false,
+        "score_at_point": 0.5511
+      }
+    ]
+  },
+  "dev_point_signals": [
+    {
+      "dev_idx": 0,
+      "label": "construction_change",
+      "btc_3x3_max": 0.0,
+      "siam_sr_3x3_max": 0.001,
+      "spectral_3x3_max": 0.704,
+      "ag_soil_center": 0.237
+    },
+    {
+      "dev_idx": 1,
+      "label": "construction_change",
+      "btc_3x3_max": 0.0,
+      "siam_sr_3x3_max": 0.033,
+      "spectral_3x3_max": 0.648,
+      "ag_soil_center": 0.055
+    },
+    {
+      "dev_idx": 2,
+      "label": "construction_change",
+      "btc_3x3_max": 0.0,
+      "siam_sr_3x3_max": 0.102,
+      "spectral_3x3_max": 1.0,
+      "ag_soil_center": 0.022
+    },
+    {
+      "dev_idx": 3,
+      "label": "construction_change",
+      "btc_3x3_max": 0.966,
+      "siam_sr_3x3_max": 0.288,
+      "spectral_3x3_max": 0.864,
+      "ag_soil_center": 0.002
+    },
+    {
+      "dev_idx": 4,
+      "label": "unchanged",
+      "btc_3x3_max": 0.0,
+      "siam_sr_3x3_max": 0.0,
+      "spectral_3x3_max": 0.042,
+      "ag_soil_center": 0.985
+    },
+    {
+      "dev_idx": 5,
+      "label": "unchanged",
+      "btc_3x3_max": 0.0,
+      "siam_sr_3x3_max": 0.0,
+      "spectral_3x3_max": 0.279,
+      "ag_soil_center": 0.257
+    },
+    {
+      "dev_idx": 6,
+      "label": "unchanged",
+      "btc_3x3_max": 0.001,
+      "siam_sr_3x3_max": 0.0,
+      "spectral_3x3_max": 0.001,
+      "ag_soil_center": 0.996
+    },
+    {
+      "dev_idx": 7,
+      "label": "uncertain",
+      "btc_3x3_max": 0.0,
+      "siam_sr_3x3_max": 0.001,
+      "spectral_3x3_max": 0.834,
+      "ag_soil_center": 0.019
+    }
+  ]
+}
