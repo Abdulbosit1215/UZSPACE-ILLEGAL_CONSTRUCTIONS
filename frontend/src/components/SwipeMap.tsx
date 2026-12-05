@@ -30,6 +30,10 @@ interface SwipeMapProps {
   showOsmContext: boolean;
   onSelectSite: (siteId: string) => void;
   onMapCenterChange?: (lat: number, lon: number) => void;
+  /** Width in px covered by the floating left panel; the bottom bar centres on the rest of the map */
+  leftInset?: number;
+  /** Width in px covered by the right drawer */
+  rightInset?: number;
 }
 
 const VALIDATION_COLORS: Record<ValidationPointResult['category'], string> = {
@@ -72,6 +76,8 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
   showOsmContext,
   onSelectSite,
   onMapCenterChange,
+  leftInset = 0,
+  rightInset = 0,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -192,6 +198,8 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
     };
 
     map.on('move zoom viewreset resize', updateClip);
+    // A pan or zoom during a view glide should not drag the clip behind it
+    map.on('movestart zoomstart', () => rootRef.current?.classList.remove('cn-view-switching'));
     map.on('moveend', handleMoveEnd);
     mapRef.current = map;
 
@@ -243,22 +251,54 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
     updateClip();
   }, [config, imageryMode, updateClip]);
 
-  // Animate the layer clip and opacity only while the view mode changes, so dragging the divider stays instant
+  // Animate the layer clip, opacity and divider only while the view mode changes or the arrows step the split,
+  // so dragging the divider stays instant
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const glideTimerRef = useRef<number | undefined>(undefined);
+  const glide = useCallback(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    el.classList.add('cn-view-switching');
+    window.clearTimeout(glideTimerRef.current);
+    glideTimerRef.current = window.setTimeout(() => el.classList.remove('cn-view-switching'), 1000);
+  }, []);
+  useEffect(() => () => window.clearTimeout(glideTimerRef.current), []);
+
+  // Map width, so the bottom bar only shifts right of the left panel when it fits there
+  const [rootWidth, setRootWidth] = useState(0);
+  const [rootEl, setRootEl] = useState<HTMLDivElement | null>(null);
+  const attachRoot = useCallback((el: HTMLDivElement | null) => {
+    rootRef.current = el;
+    setRootEl(el);
+  }, []);
+  useEffect(() => {
+    if (!rootEl) return;
+    const ro = new ResizeObserver(([entry]) => setRootWidth(entry.contentRect.width));
+    ro.observe(rootEl);
+    return () => ro.disconnect();
+  }, [rootEl]);
+  // Bottom bar sits centred between the panels; if it cannot fit there, it ignores the left panel, then both
+  const BAR_ROOM = 560;
+  const [barLeft, barRight] =
+    rootWidth - leftInset - rightInset >= BAR_ROOM
+      ? [leftInset, rightInset]
+      : rootWidth - rightInset >= BAR_ROOM
+        ? [0, rightInset]
+        : [0, 0];
+
+  // Safety net: if the map element ever changes size, tell Leaflet so the clip and the divider stay aligned
+  useEffect(() => {
+    mapRef.current?.invalidateSize({ pan: false });
+    updateClip();
+  }, [rootWidth, updateClip]);
   const firstViewRef = useRef(true);
   useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
     if (firstViewRef.current) {
       firstViewRef.current = false;
       return;
     }
-    el.classList.add('cn-view-switching');
-    const id = window.setTimeout(() => el.classList.remove('cn-view-switching'), 460);
-    return () => {
-      window.clearTimeout(id);
-      el.classList.remove('cn-view-switching');
-    };
-  }, [compareView]);
+    glide();
+  }, [compareView, glide]);
 
   // Keep clip synchronized with swipePct and compareView
   useEffect(() => {
@@ -267,8 +307,9 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
 
   // Keyboard support for accessible non-drag split-swipe stepping (Left / Right arrows when map/divider focused)
   const stepSwipe = useCallback((delta: number) => {
+    glide();
     setSwipePct((prev) => Math.max(5, Math.min(95, prev + delta)));
-  }, []);
+  }, [glide]);
 
   // Live probability heatmap & dynamic binary segmentation mask layers
   useEffect(() => {
@@ -348,9 +389,9 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
         const p = feature.properties as ReviewSite;
         lyr.on('click', () => onSelectSite(p.site_id));
         lyr.bindTooltip(
-          `<div style="font-size:12px;line-height:1.4">
+          `<div style="font-size:14px;line-height:1.4">
             <div style="font-weight:600;color:${C.ink}">${p.site_id} · Rank #${p.priority_rank}</div>
-            <div style="font-family:${FONT_CODE};font-size:11px;color:${C.ink2}">
+            <div style="font-family:${FONT_CODE};font-size:13px;color:${C.ink2}">
               ${Math.round(p.area_m2).toLocaleString()} m² · <span style="color:${C.review}">requires_review</span>
             </div>
           </div>`,
@@ -362,7 +403,7 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
     polyLayerRef.current = layer;
   }, [geojson, showPolygons, selectedSiteId, onSelectSite]);
 
-  // Orbit ring that settles onto the selected site (echoes the COSMONOVA ring); re-plays on each new selection
+  // Selected site: an extra SVG outline on top of the canvas polygons, so CSS can make it breathe (.cn-selected-path)
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !geojson || !selectedSiteId || !showPolygons) return;
@@ -370,22 +411,19 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
       (f) => (f.properties as Partial<ReviewSite> | null)?.site_id === selectedSiteId
     );
     if (!feature) return;
-    const center = L.geoJSON(feature).getBounds().getCenter();
-    const size = 52;
-    const marker = L.marker(center, {
+    const outline = L.geoJSON(feature, {
+      pane: 'validationPane',
       interactive: false,
-      keyboard: false,
-      icon: L.divIcon({
-        className: 'cn-orbit-marker',
-        html: '<span class="cn-orbit-ring"></span><span class="cn-orbit-satellite"></span>',
-        iconSize: [size, size],
-        iconAnchor: [size / 2, size / 2],
-      }),
-    }).addTo(map);
+      renderer: L.svg({ pane: 'validationPane' }),
+      className: 'cn-selected-path',
+      style: { color: C.ink, weight: 2.4, fill: false },
+      // Leaflet passes renderer through to each polygon; the typings just don't list it on GeoJSON options
+    } as L.GeoJSONOptions).addTo(map);
     return () => {
-      map.removeLayer(marker);
+      map.removeLayer(outline);
     };
   }, [geojson, selectedSiteId, showPolygons]);
+
 
   // 26 Validation diagnostic markers
   useEffect(() => {
@@ -409,7 +447,7 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
         fillOpacity: 0.95,
       });
       marker.bindPopup(
-        `<div style="font-size:12px;min-width:195px;line-height:1.45">
+        `<div style="font-size:14px;min-width:195px;line-height:1.45">
           <div style="font-weight:600;color:${C.ink};margin-bottom:4px">${pt.point_id} · ${pt.category}</div>
           <div style="color:${C.ink2}">Reference: <code style="color:${C.ink}">${pt.suggested_label}</code></div>
           <div style="color:${C.ink2}">Queue output: <code style="color:${C.ink}">${pt.model_output}</code></div>
@@ -481,7 +519,11 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
       : config.period_2;
 
   return (
-    <div className="relative h-full w-full select-none overflow-hidden bg-void">
+    <div
+      ref={attachRoot}
+      className="cn-map-root relative h-full w-full select-none overflow-hidden bg-void"
+      style={{ '--cn-right-inset': `${rightInset}px` } as React.CSSProperties}
+    >
       <div ref={containerRef} className="h-full w-full" />
 
       {/* Draggable & Keyboard-Accessible Split-Swipe Curtain Divider */}
@@ -508,7 +550,7 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
             e.stopPropagation();
             draggingRef.current = true;
           }}
-          className="absolute top-0 bottom-0 z-[520] w-[1.5px] -translate-x-1/2 cursor-ew-resize bg-ink/80 shadow-[0_0_8px_rgba(0,0,0,0.85)]"
+          className="cn-swipe-divider absolute top-0 bottom-0 z-[520] w-[1.5px] -translate-x-1/2 cursor-ew-resize bg-ink/80 shadow-[0_0_8px_rgba(0,0,0,0.85)]"
           title="Drag or use Left/Right arrows to compare Before vs After imagery"
         >
           <div className="absolute top-1/2 left-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-line-strong bg-panel/95 text-ink shadow-xl hover:border-glint">
@@ -518,26 +560,26 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
       )}
 
       {/* Floating Bottom-Center Split-Swipe & Verified Capture-Date HUD */}
-      <div className="cn-panel absolute bottom-4 left-1/2 z-[530] flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-xl px-3.5 py-2 text-[12px]">
-        {/* Before Verified Pill */}
-        <div className="flex shrink-0 items-center gap-2">
+      {/* Centred on the part of the map not covered by the left panel; never pushed past either edge */}
+      <div
+        className="pointer-events-none absolute bottom-4 z-[530] flex px-3"
+        style={{
+          left: barLeft,
+          right: barRight,
+          justifyContent: 'safe center',
+          transition: 'left 520ms var(--ease), right 520ms var(--ease)',
+        }}
+      >
+      <div className="cn-panel pointer-events-auto flex items-center gap-2.5 whitespace-nowrap rounded-full py-1 pr-1.5 pl-3 text-[13px]">
+        {/* Before */}
+        <div className="flex shrink-0 items-center gap-2" title={imageryMode === 'esri_wayback' ? `Before: ${waybackMeta?.period_1.source ?? 'Vivid Advanced'}` : 'Before: Sentinel-2B L2A'}>
           <span className="h-2 w-2 shrink-0 rounded-full bg-ink-3" aria-hidden="true" />
-          <div className="leading-tight">
-            <div className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-ink">
-              <span>{p1DateText}</span>
-              <span className="rounded bg-raised-2 px-1.5 py-0.5 text-[10px] text-glint-strong">
-                {p1ResLabel}
-              </span>
-            </div>
-            <div className="text-[10px] text-ink-3">
-              {imageryMode === 'esri_wayback'
-                ? `Before · ${waybackMeta?.period_1.source ?? 'Vivid Advanced'}`
-                : 'Before · Sentinel-2B L2A'}
-            </div>
-          </div>
+          <span className="text-ink-3">Before</span>
+          <span className="font-mono font-medium text-ink">{p1DateText}</span>
+          <span className="font-mono text-[12px] text-ink-3">{p1ResLabel}</span>
         </div>
 
-        <div className="h-6 w-px shrink-0 bg-line" aria-hidden="true" />
+        <div className="h-4 w-px shrink-0 bg-line" aria-hidden="true" />
 
         {/* Compare Mode Switcher + Accessible Keyboard/Button Swipe Step */}
         <div className="flex shrink-0 items-center gap-1">
@@ -560,12 +602,12 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
             <span
               aria-hidden="true"
               className="cn-tab-indicator absolute top-0.5 bottom-0.5 left-0.5 w-[calc((100%-4px)/3)] rounded-full bg-raised-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-              style={{ transform: `translateX(${['swipe', 'p1', 'p2'].indexOf(compareView) * 100}%)` }}
+              style={{ transform: `translateX(${['p1', 'swipe', 'p2'].indexOf(compareView) * 100}%)` }}
             />
             {(
               [
-                ['swipe', 'Split'],
                 ['p1', 'Before'],
+                ['swipe', 'Split'],
                 ['p2', 'After'],
               ] as [CompareView, string][]
             ).map(([view, lbl]) => (
@@ -574,7 +616,7 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
                 type="button"
                 aria-pressed={compareView === view}
                 onClick={() => onChangeCompareView(view)}
-                className={`relative z-[1] rounded-full px-2.5 py-1 text-[11px] font-medium ${
+                className={`relative z-[1] rounded-full px-2.5 py-1 text-[13px] font-medium ${
                   compareView === view ? 'text-ink' : 'text-ink-3 hover:text-ink-2'
                 }`}
               >
@@ -595,29 +637,20 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
           )}
         </div>
 
-        <div className="h-6 w-px shrink-0 bg-line" aria-hidden="true" />
+        <div className="h-4 w-px shrink-0 bg-line" aria-hidden="true" />
 
-        {/* After Verified Pill */}
-        <div className="flex shrink-0 items-center gap-2">
-          <div className="leading-tight text-right">
-            <div className="flex items-center justify-end gap-1.5 font-mono text-[11px] font-medium text-ink">
-              <span className="rounded bg-raised-2 px-1.5 py-0.5 text-[10px] text-review">
-                {p2ResLabel}
-              </span>
-              <span>{p2DateText}</span>
-            </div>
-            <div className="text-[10px] text-ink-3">
-              {imageryMode === 'esri_wayback'
-                ? `After · ${waybackMeta?.period_2.source ?? 'Vivid Advanced'}`
-                : 'After · Sentinel-2B L2A'}
-            </div>
-          </div>
+        {/* After */}
+        <div className="flex shrink-0 items-center gap-2 pr-1.5" title={imageryMode === 'esri_wayback' ? `After: ${waybackMeta?.period_2.source ?? 'Vivid Advanced'}` : 'After: Sentinel-2B L2A'}>
           <span className="h-2 w-2 shrink-0 rounded-full bg-review" aria-hidden="true" />
+          <span className="text-ink-3">After</span>
+          <span className="font-mono font-medium text-ink">{p2DateText}</span>
+          <span className="font-mono text-[12px] text-ink-3">{p2ResLabel}</span>
         </div>
+      </div>
       </div>
 
       {/* Compact Top-Right Map Legend Pill */}
-      <div className="cn-panel pointer-events-none absolute top-3 right-3 z-[500] flex items-center gap-3 rounded-lg px-2.5 py-1.5 text-[11px] text-ink-2">
+      <div style={{ right: rightInset + 46, transition: 'right 520ms var(--ease)' }} className="cn-panel pointer-events-none absolute top-3 z-[500] flex items-center gap-3 rounded-lg px-2.5 py-1.5 text-[13px] text-ink-2">
         <span className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-[3px] border border-review bg-review/20" />
           <span>requires_review</span>

@@ -36,10 +36,9 @@ Data colours (unchanged meaning from earlier versions, so screenshots in the REA
 
 ## Type
 
-Two families plus a code face (swap them in `index.css` `@theme` and the Google Fonts link in `index.html`):
+One family plus a code face (swap them in `index.css` `@theme` and the Google Fonts link in `index.html`):
 
-- **Manrope** for all UI text: 13px body, 11–12px labels, sentence case. Numbers use its tabular figures (`font-mono` is mapped to Manrope with `tnum`), so KPIs and slider values don't shift while dragging.
-- **Chakra Petch** (`font-display`) for headings and the dashboard's headline numbers. Its squared letterforms sit close to the COSMONOVA wordmark.
+- **Plus Jakarta Sans** for all UI text and headline numbers: 14px body, 13px labels, nothing below 12px, sentence case. `font-mono` maps to it with tabular figures (`tnum`), so KPIs and slider values don't shift while dragging.
 - **IBM Plex Mono** (`font-code`, `<code>`) only for literal field values and IDs such as `requires_review` or `EPSG:32642`.
 - The header uses the logo's own wordmark image, not typed text.
 
@@ -51,6 +50,16 @@ No all-caps labels.
 - Segmented controls (view switch, tabs, Split/Before/After) have a sliding indicator (`.cn-tab-indicator`).
 - The change threshold is set on the score-distribution chart: drag, arrow keys (Shift for 0.05 steps), or type a value.
 - Scale bar: a thin ruler with end ticks and the label above, no box.
+- Dropdowns are `SelectMenu` (`components/ModelPicker.tsx`), not native `<select>`: an animated popover with the same two-circle mark, keyboard support, and it opens upward when there is no room below.
+- Review tier is a solid keycap (`TierKey`: green A, amber B, outlined C). Cadastre context is a plain phrase in the card's meta line ("Earthworks, no cadastre parcel"), with the full note in the tooltip. No pill badges.
+- Triage is a segmented control with a sliding, tinted indicator.
+
+## Motion
+
+- One easing curve everywhere: `--ease` = `cubic-bezier(0.45, 0, 0.55, 1)` (ease-in-out).
+- Both panels float over the map and slide in and out as one piece (520 ms) with a handle tab on their outer edge, so the button travels with its panel. The map never resizes; the bottom bar, the AOI badge and Leaflet's controls shift to stay clear of the panels.
+- Before / Split / After: the layer clip and opacity glide over 760 ms; the arrow buttons glide the divider the same way. Dragging stays instant.
+- Right-drawer tabs: a morph built on the View Transitions API (620 ms; the old list drifts out and blurs while the new one drifts in from the side of the chosen tab). Browsers without it get a plain fade.
 
 ## Dashboard
 

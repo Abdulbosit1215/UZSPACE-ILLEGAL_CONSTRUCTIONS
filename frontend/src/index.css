@@ -9,12 +9,13 @@
   Mirror any change here in src/brand.ts (Leaflet needs literal hex values).
 */
 @theme {
+  --default-transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  --default-transition-duration: 240ms;
   /* Swap fonts here (and the Google Fonts link in index.html) */
-  --font-sans: 'Manrope', system-ui, 'Segoe UI', sans-serif;
-  /* Squared technical letterforms, close to the COSMONOVA wordmark */
-  --font-display: 'Chakra Petch', 'Manrope', system-ui, sans-serif;
-  /* Numbers use Manrope's tabular figures, not a monospace face */
-  --font-mono: 'Manrope', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  /* Numbers use the same face with tabular figures, not a monospace font */
+  --font-mono: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-code: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 
   --color-void: #000000;
@@ -53,8 +54,8 @@
     background-color: var(--color-void);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 13px;
-    line-height: 1.45;
+    font-size: 14px;
+    line-height: 1.5;
     overflow: hidden;
   }
 
@@ -66,7 +67,7 @@
   select,
   input,
   a {
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
+    transition: background-color 240ms var(--ease), border-color 240ms var(--ease), color 240ms var(--ease), opacity 240ms var(--ease);
   }
 
   button:not(:disabled),
@@ -101,7 +102,7 @@
 
 @utility font-display {
   font-family: var(--font-display);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
 }
 
 .tabular-nums {
@@ -140,8 +141,10 @@
   selecting a site, waiting for a re-run. All of it is switched off by prefers-reduced-motion below.
 */
 :root {
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* One easing for every transition and animation: a smooth ease-in-out */
+  --ease: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-out: var(--ease);
+  --ease-in-out: var(--ease);
 }
 
 @keyframes cn-fade-in {
@@ -191,34 +194,25 @@
   to { transform: translateX(400%); }
 }
 
-/* Ring that settles onto the selected site on the map */
-@keyframes cn-orbit-lock {
-  0% { transform: scale(2.2) rotate(-40deg); opacity: 0; }
-  60% { opacity: 1; }
-  100% { transform: scale(1) rotate(0deg); opacity: 1; }
-}
 
-@keyframes cn-orbit-spin {
-  to { transform: rotate(360deg); }
-}
 
-.cn-fade { animation: cn-fade-in 220ms var(--ease-out) both; }
+.cn-fade { animation: cn-fade-in 360ms var(--ease-out) both; }
 .cn-reveal-down { animation: cn-slide-down 520ms var(--ease-out) both; }
 .cn-reveal-left { animation: cn-slide-from-left 480ms var(--ease-out) both; }
 .cn-reveal-right { animation: cn-slide-from-right 480ms var(--ease-out) both; }
-.cn-pop { animation: cn-pop 260ms var(--ease-out) both; }
-.cn-confirm { animation: cn-confirm 240ms var(--ease-out); }
+.cn-pop { animation: cn-pop 380ms var(--ease-out) both; }
+.cn-confirm { animation: cn-confirm 340ms var(--ease-out); }
 .cn-delay-1 { animation-delay: 140ms; }
 .cn-delay-2 { animation-delay: 260ms; }
 .cn-delay-3 { animation-delay: 380ms; }
 
 .cn-loader-ring {
   stroke-dasharray: 18 82;
-  animation: cn-orbit-sweep 1.6s linear infinite;
+  animation: cn-orbit-sweep 2.4s var(--ease) infinite;
 }
 
 .cn-loader-mark {
-  animation: cn-fade-in 600ms var(--ease-out) both, cn-breathe 2.4s ease-in-out 600ms infinite;
+  animation: cn-fade-in 600ms var(--ease-out) both, cn-breathe 2.4s var(--ease) 600ms infinite;
 }
 
 .cn-scan-track {
@@ -239,40 +233,18 @@
 }
 
 .cn-tab-indicator {
-  transition: transform 280ms var(--ease-out);
+  transition: transform 380ms var(--ease);
 }
 
-/* Selected-site marker (Leaflet divIcon) */
-.cn-orbit-marker {
-  pointer-events: none;
+/* Selected site on the map: its outline breathes softly */
+@keyframes cn-outline-breathe {
+  0%, 100% { stroke-width: 2.4px; stroke-opacity: 1; }
+  50% { stroke-width: 4px; stroke-opacity: 0.7; }
 }
 
-.cn-orbit-marker .cn-orbit-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  border: 1.5px solid color-mix(in srgb, var(--color-ink) 85%, transparent);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 0 18px color-mix(in srgb, var(--color-glint) 45%, transparent);
-  animation: cn-orbit-lock 520ms var(--ease-out) both;
-}
-
-.cn-orbit-marker .cn-orbit-satellite {
-  position: absolute;
-  inset: -1px;
-  animation: cn-orbit-spin 3.2s linear 520ms infinite;
-}
-
-.cn-orbit-marker .cn-orbit-satellite::before {
-  content: '';
-  position: absolute;
-  top: -3px;
-  left: 50%;
-  width: 6px;
-  height: 6px;
-  margin-left: -3px;
-  border-radius: 999px;
-  background: var(--color-glint-strong);
-  box-shadow: 0 0 8px var(--color-glint);
+.cn-selected-path {
+  animation: cn-outline-breathe 2.6s var(--ease) infinite;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-glint) 70%, transparent));
 }
 
 /* Checkbox: two circles, an outer ring and an inner dot that grows in when checked */
@@ -287,7 +259,7 @@ input[type='checkbox'].cn-check {
   border: 1.5px solid var(--color-ink-4);
   background:
     radial-gradient(circle, var(--color-ink) 0 3.5px, transparent 4px) center / 0 0 no-repeat;
-  transition: border-color 160ms ease, background-size 220ms var(--ease-out);
+  transition: border-color 220ms var(--ease), background-size 320ms var(--ease);
   cursor: pointer;
 }
 
@@ -301,9 +273,18 @@ input[type='checkbox'].cn-check:checked {
 }
 
 /* Animate the before/after layers only while the comparison mode changes */
-.cn-view-switching .leaflet-p1Pane-pane .leaflet-layer,
-.cn-view-switching .leaflet-p2Pane-pane .leaflet-layer {
-  transition: clip 420ms var(--ease-in-out), opacity 420ms var(--ease-in-out);
+.cn-view-switching .leaflet-p1-pane .leaflet-layer,
+.cn-view-switching .leaflet-p2-pane .leaflet-layer {
+  transition: clip 760ms var(--ease-in-out), opacity 760ms var(--ease-in-out);
+}
+.cn-view-switching .cn-swipe-divider {
+  transition: left 760ms var(--ease-in-out);
+}
+
+/* Leaflet's zoom, scale and attribution move aside with the right drawer */
+.cn-map-root .leaflet-right {
+  right: var(--cn-right-inset, 0px);
+  transition: right 520ms var(--ease);
 }
 
 /* Range sliders */
@@ -327,7 +308,7 @@ input[type='range'].cn-slider::-webkit-slider-thumb {
   border: 2px solid var(--color-void);
   box-shadow: 0 0 0 1px var(--color-ink-3);
   cursor: pointer;
-  transition: transform 120ms ease, box-shadow 120ms ease;
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
 }
 
 input[type='range'].cn-slider::-webkit-slider-thumb:hover {
@@ -513,22 +494,102 @@ input[type='number'].cn-number::-webkit-inner-spin-button {
 .cn-bar {
   transform-origin: left center;
   animation: cn-grow-x 620ms var(--ease-out) both;
-  transition: width 420ms var(--ease-out), filter 150ms ease;
+  transition: width 420ms var(--ease-out), filter 220ms var(--ease);
 }
 
 .cn-col {
   transform-box: fill-box;
   transform-origin: center bottom;
   animation: cn-grow-y 560ms var(--ease-out) both;
-  transition: fill 150ms ease;
+  transition: fill 220ms var(--ease);
 }
 
 .cn-seg {
-  transition: flex-grow 420ms var(--ease-out), filter 150ms ease;
+  transition: flex-grow 420ms var(--ease-out), filter 220ms var(--ease);
   animation: cn-fade-in 400ms var(--ease-out) both;
 }
 
 .cn-draw {
   stroke-dasharray: 1;
   animation: cn-draw-line 1100ms var(--ease-in-out) both;
+}
+
+/* Dashboard: cards rise in one after another when the view opens */
+@keyframes cn-rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.cn-rise {
+  animation: cn-rise-in 560ms var(--ease) both;
+}
+
+.cn-stagger > :nth-child(1), .cn-stagger > :nth-child(1) > .cn-rise:nth-child(1) { animation-delay: 0ms; }
+.cn-stagger > :nth-child(1) > .cn-rise:nth-child(2) { animation-delay: 60ms; }
+.cn-stagger > :nth-child(1) > .cn-rise:nth-child(3) { animation-delay: 120ms; }
+.cn-stagger > :nth-child(1) > .cn-rise:nth-child(4) { animation-delay: 180ms; }
+.cn-stagger > :nth-child(2) { animation-delay: 220ms; }
+.cn-stagger > :nth-child(3) { animation-delay: 280ms; }
+.cn-stagger > :nth-child(4) { animation-delay: 340ms; }
+.cn-stagger > :nth-child(5) { animation-delay: 400ms; }
+.cn-stagger > :nth-child(6) { animation-delay: 440ms; }
+.cn-stagger > :nth-child(7) { animation-delay: 480ms; }
+.cn-stagger > :nth-child(n + 8) { animation-delay: 520ms; }
+
+/* Ring arcs ease to new values when the settings change */
+.cn-ring-arc {
+  transition: stroke-dasharray 600ms var(--ease), stroke-dashoffset 600ms var(--ease);
+  animation: cn-fade-in 700ms var(--ease) both;
+}
+
+/* Right drawer tab change: a morph in the spirit of PowerPoint's Morph transition.
+   The old body drifts out and blurs while the new one drifts in from the side of the chosen tab. */
+.cn-drawer-body {
+  view-transition-name: cn-drawer-body;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(cn-drawer-body) {
+  animation-duration: 620ms;
+  animation-timing-function: var(--ease);
+}
+::view-transition-image-pair(cn-drawer-body) {
+  overflow: hidden;
+}
+::view-transition-old(cn-drawer-body) {
+  animation: cn-morph-out 620ms var(--ease) both;
+}
+::view-transition-new(cn-drawer-body) {
+  animation: cn-morph-in 620ms var(--ease) both;
+}
+:root[data-tab-dir='prev']::view-transition-old(cn-drawer-body) {
+  animation-name: cn-morph-out-prev;
+}
+:root[data-tab-dir='prev']::view-transition-new(cn-drawer-body) {
+  animation-name: cn-morph-in-prev;
+}
+@keyframes cn-morph-out {
+  0% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+  65%, 100% { opacity: 0; transform: translateX(-28px) scale(0.985); filter: blur(4px); }
+}
+@keyframes cn-morph-in {
+  0%, 30% { opacity: 0; transform: translateX(28px) scale(0.985); filter: blur(4px); }
+  100% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+}
+@keyframes cn-morph-out-prev {
+  0% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+  65%, 100% { opacity: 0; transform: translateX(28px) scale(0.985); filter: blur(4px); }
+}
+@keyframes cn-morph-in-prev {
+  0%, 30% { opacity: 0; transform: translateX(-28px) scale(0.985); filter: blur(4px); }
+  100% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(cn-drawer-body),
+  ::view-transition-old(cn-drawer-body),
+  ::view-transition-new(cn-drawer-body) {
+    animation: none;
+  }
 }
