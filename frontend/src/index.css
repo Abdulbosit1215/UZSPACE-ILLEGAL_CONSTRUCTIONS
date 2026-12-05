@@ -9,10 +9,12 @@
   Mirror any change here in src/brand.ts (Leaflet needs literal hex values).
 */
 @theme {
-  --font-sans: 'Archivo', system-ui, 'Segoe UI', sans-serif;
-  --font-display: 'Archivo', system-ui, sans-serif;
-  /* Numbers use Archivo's tabular figures, not a monospace face */
-  --font-mono: 'Archivo', system-ui, sans-serif;
+  /* Swap fonts here (and the Google Fonts link in index.html) */
+  --font-sans: 'Manrope', system-ui, 'Segoe UI', sans-serif;
+  /* Squared technical letterforms, close to the COSMONOVA wordmark */
+  --font-display: 'Chakra Petch', 'Manrope', system-ui, sans-serif;
+  /* Numbers use Manrope's tabular figures, not a monospace face */
+  --font-mono: 'Manrope', system-ui, sans-serif;
   --font-code: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 
   --color-void: #000000;
@@ -53,7 +55,6 @@
     font-family: var(--font-sans);
     font-size: 13px;
     line-height: 1.45;
-    font-variation-settings: 'wdth' 100;
     overflow: hidden;
   }
 
@@ -98,10 +99,8 @@
   font-family: var(--font-code);
 }
 
-/* Expanded width echoes the wide lettering of the COSMONOVA wordmark */
 @utility font-display {
   font-family: var(--font-display);
-  font-variation-settings: 'wdth' 125;
   letter-spacing: 0.01em;
 }
 
@@ -132,6 +131,179 @@
 
 .cn-chrome:hover {
   background: linear-gradient(180deg, #ffffff 0%, #d7dde4 55%, #bcc4ce 100%);
+}
+
+/*
+  Motion.
+  One orchestrated moment: the first-load reveal (header, then left panel, then right panel).
+  Everything else answers a user action: opening panels, switching tabs, confirming triage,
+  selecting a site, waiting for a re-run. All of it is switched off by prefers-reduced-motion below.
+*/
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes cn-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cn-slide-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cn-slide-from-left {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cn-slide-from-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cn-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes cn-confirm {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+/* Light travelling round the orbit ring on the loading screen */
+@keyframes cn-orbit-sweep {
+  to { stroke-dashoffset: -100; }
+}
+
+@keyframes cn-breathe {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+/* Thin bar that sweeps across the map while a re-run is in progress */
+@keyframes cn-scan {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(400%); }
+}
+
+/* Ring that settles onto the selected site on the map */
+@keyframes cn-orbit-lock {
+  0% { transform: scale(2.2) rotate(-40deg); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes cn-orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+.cn-fade { animation: cn-fade-in 220ms var(--ease-out) both; }
+.cn-reveal-down { animation: cn-slide-down 520ms var(--ease-out) both; }
+.cn-reveal-left { animation: cn-slide-from-left 480ms var(--ease-out) both; }
+.cn-reveal-right { animation: cn-slide-from-right 480ms var(--ease-out) both; }
+.cn-pop { animation: cn-pop 260ms var(--ease-out) both; }
+.cn-confirm { animation: cn-confirm 240ms var(--ease-out); }
+.cn-delay-1 { animation-delay: 140ms; }
+.cn-delay-2 { animation-delay: 260ms; }
+.cn-delay-3 { animation-delay: 380ms; }
+
+.cn-loader-ring {
+  stroke-dasharray: 18 82;
+  animation: cn-orbit-sweep 1.6s linear infinite;
+}
+
+.cn-loader-mark {
+  animation: cn-fade-in 600ms var(--ease-out) both, cn-breathe 2.4s ease-in-out 600ms infinite;
+}
+
+.cn-scan-track {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cn-scan-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 25%;
+  background: linear-gradient(90deg, transparent, var(--color-glint), transparent);
+  animation: cn-scan 1.1s var(--ease-in-out) infinite;
+}
+
+.cn-tab-indicator {
+  transition: transform 280ms var(--ease-out);
+}
+
+/* Selected-site marker (Leaflet divIcon) */
+.cn-orbit-marker {
+  pointer-events: none;
+}
+
+.cn-orbit-marker .cn-orbit-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--color-ink) 85%, transparent);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 0 18px color-mix(in srgb, var(--color-glint) 45%, transparent);
+  animation: cn-orbit-lock 520ms var(--ease-out) both;
+}
+
+.cn-orbit-marker .cn-orbit-satellite {
+  position: absolute;
+  inset: -1px;
+  animation: cn-orbit-spin 3.2s linear 520ms infinite;
+}
+
+.cn-orbit-marker .cn-orbit-satellite::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 999px;
+  background: var(--color-glint-strong);
+  box-shadow: 0 0 8px var(--color-glint);
+}
+
+/* Checkbox: two circles, an outer ring and an inner dot that grows in when checked */
+input[type='checkbox'].cn-check {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-ink-4);
+  background:
+    radial-gradient(circle, var(--color-ink) 0 3.5px, transparent 4px) center / 0 0 no-repeat;
+  transition: border-color 160ms ease, background-size 220ms var(--ease-out);
+  cursor: pointer;
+}
+
+input[type='checkbox'].cn-check:hover {
+  border-color: var(--color-ink-3);
+}
+
+input[type='checkbox'].cn-check:checked {
+  border-color: var(--color-ink-2);
+  background-size: 100% 100%;
+}
+
+/* Animate the before/after layers only while the comparison mode changes */
+.cn-view-switching .leaflet-p1Pane-pane .leaflet-layer,
+.cn-view-switching .leaflet-p2Pane-pane .leaflet-layer {
+  transition: clip 420ms var(--ease-in-out), opacity 420ms var(--ease-in-out);
 }
 
 /* Range sliders */
@@ -200,16 +372,43 @@ input[type='range'].cn-slider::-moz-range-thumb {
   color: var(--color-ink) !important;
 }
 
+/* Scale bar: a thin ruler with end ticks, label above, no box */
+.leaflet-control-scale {
+  margin-bottom: 14px !important;
+}
+
 .leaflet-control-scale-line {
-  background: color-mix(in srgb, var(--color-panel) 90%, transparent) !important;
-  border: 1px solid var(--color-line-strong) !important;
-  border-top: none !important;
-  color: var(--color-ink-2) !important;
+  position: relative;
+  height: 18px !important;
+  padding: 0 0 6px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1.5px solid var(--color-ink) !important;
+  color: var(--color-ink) !important;
   font-family: var(--font-mono) !important;
   font-variant-numeric: tabular-nums;
   font-size: 11px !important;
-  padding: 2px 6px !important;
+  font-weight: 600;
+  line-height: 12px !important;
+  text-align: center;
+  text-shadow: 0 0 3px #000, 0 0 6px #000;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+  transition: width 200ms var(--ease-out);
 }
+
+.leaflet-control-scale-line::before,
+.leaflet-control-scale-line::after {
+  content: '';
+  position: absolute;
+  bottom: -1.5px;
+  width: 1.5px;
+  height: 7px;
+  background: var(--color-ink);
+  box-shadow: 0 0 2px #000;
+}
+
+.leaflet-control-scale-line::before { left: 0; }
+.leaflet-control-scale-line::after { right: 0; }
 
 .leaflet-control-attribution {
   background: rgba(0, 0, 0, 0.78) !important;
@@ -273,4 +472,63 @@ input[type='range'].cn-slider::-moz-range-thumb {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* Keep the re-run indicator visible as a static bar */
+  .cn-scan-track::after {
+    animation: none !important;
+    width: 100%;
+    opacity: 0.6;
+  }
+}
+
+/* Number input without browser spinners */
+input[type='number'].cn-number {
+  -moz-appearance: textfield;
+  appearance: textfield;
+  outline: none;
+}
+
+input[type='number'].cn-number::-webkit-outer-spin-button,
+input[type='number'].cn-number::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Dashboard chart entrances: marks grow from their baseline when the dashboard opens */
+@keyframes cn-grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes cn-grow-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes cn-draw-line {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.cn-bar {
+  transform-origin: left center;
+  animation: cn-grow-x 620ms var(--ease-out) both;
+  transition: width 420ms var(--ease-out), filter 150ms ease;
+}
+
+.cn-col {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: cn-grow-y 560ms var(--ease-out) both;
+  transition: fill 150ms ease;
+}
+
+.cn-seg {
+  transition: flex-grow 420ms var(--ease-out), filter 150ms ease;
+  animation: cn-fade-in 400ms var(--ease-out) both;
+}
+
+.cn-draw {
+  stroke-dasharray: 1;
+  animation: cn-draw-line 1100ms var(--ease-in-out) both;
 }

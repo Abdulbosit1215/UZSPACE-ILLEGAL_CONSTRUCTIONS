@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Activity,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
   Download,
   Info,
+  LayoutDashboard,
+  Map as MapIcon,
   MapPin,
   PanelLeft,
   PanelRight,
@@ -17,6 +18,7 @@ import {
 } from 'lucide-react';
 import { ScoreHistogram } from './components/ScoreHistogram';
 import { SwipeMap } from './components/SwipeMap';
+import { Dashboard } from './components/Dashboard';
 import type {
   AnalyzeParams,
   AnalyzeResponse,
@@ -58,6 +60,33 @@ function formatNumber(n: number, digits = 0): string {
   return n.toLocaleString('en-US', { maximumFractionDigits: digits, minimumFractionDigits: digits });
 }
 
+// Counts a KPI from its previous value to the new one, so a re-run reads as a change, not a flicker.
+function useCountUp(target: number | undefined, durationMs = 600): number | undefined {
+  const [shown, setShown] = useState<number | undefined>(target);
+  const fromRef = useRef<number | undefined>(target);
+  useEffect(() => {
+    if (target === undefined) return;
+    const from = fromRef.current ?? 0;
+    fromRef.current = target;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || from === target) {
+      setShown(target);
+      return;
+    }
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (now: number) => {
+      const k = Math.min(1, (now - t0) / durationMs);
+      const eased = 1 - Math.pow(1 - k, 3);
+      setShown(from + (target - from) * eased);
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, durationMs]);
+  return shown;
+}
+
 export default function App() {
   const [config, setConfig] = useState<AppConfig | null>(null);
   const [setupError, setSetupError] = useState<string | null>(null);
@@ -83,7 +112,10 @@ export default function App() {
   const [showDemoGuide, setShowDemoGuide] = useState<boolean>(false);
 
   // Collapsible map-first panels
+  const [view, setView] = useState<'map' | 'dashboard'>('map');
   const [leftOpen, setLeftOpen] = useState<boolean>(true);
+  // Staggered reveal delays apply to the first load only; reopening a panel slides in at once
+  const [booted, setBooted] = useState<boolean>(false);
   const [rightOpen, setRightOpen] = useState<boolean>(true);
 
   // Right inspector & queue state
@@ -156,6 +188,15 @@ export default function App() {
       alive = false;
     };
   }, [fetchWaybackMeta]);
+
+  useEffect(() => {
+    if (!config || booted) return;
+    const id = window.setTimeout(() => setBooted(true), 900);
+    return () => window.clearTimeout(id);
+  }, [config, booted]);
+
+  const shownSites = useCountUp(analysis?.summary.candidate_change_sites_count);
+  const shownArea = useCountUp(analysis?.summary.candidate_change_total_area_ha);
 
   // Debounced live re-segmentation request
   useEffect(() => {
@@ -337,11 +378,29 @@ export default function App() {
 
   if (!config || !params) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center gap-5 bg-void text-ink-2">
-        <img src="/brand/cosmonova-mark.png" alt="" className="h-24 w-24 animate-pulse object-contain" />
-        <div className="flex items-center gap-2 text-[13px]" role="status">
-          <Activity className="h-4 w-4 text-ink-3" aria-hidden="true" />
-          <span>Loading the New Tashkent review queue…</span>
+      <div className="flex h-screen flex-col items-center justify-center gap-6 bg-void text-ink-2">
+        <div className="relative h-32 w-48">
+          <img src="/brand/cosmonova-mark.png" alt="" className="cn-loader-mark absolute inset-0 h-full w-full object-contain" />
+          {/* A light sweeps round an orbit drawn over the logo's ring */}
+          <svg viewBox="0 0 192 128" className="absolute inset-0 h-full w-full" aria-hidden="true">
+            <ellipse
+              cx="96"
+              cy="66"
+              rx="90"
+              ry="26"
+              transform="rotate(-14 96 66)"
+              fill="none"
+              stroke="var(--color-glint-strong)"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              pathLength={100}
+              className="cn-loader-ring"
+            />
+          </svg>
+        </div>
+        <div className="cn-fade flex flex-col items-center gap-1.5" role="status">
+          <span className="font-display text-[12px] font-medium tracking-[0.3em] text-ink">COSMONOVA</span>
+          <span className="text-[12px] text-ink-3">Loading the New Tashkent review queue…</span>
         </div>
       </div>
     );
@@ -352,20 +411,47 @@ export default function App() {
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-void text-ink">
       {/* Top bar */}
-      <header className="flex h-[52px] shrink-0 items-center justify-between gap-3 border-b border-line bg-void px-3.5">
+      <header className="cn-reveal-down flex h-[52px] shrink-0 items-center justify-between gap-3 border-b border-line bg-void px-3.5">
         {/* Brand: team mark and wordmark, then the product name */}
         <div className="flex shrink-0 items-center gap-3">
           <a href="/" className="flex items-center gap-2" aria-label="COSMONOVA, reload the review queue">
             <img src="/brand/cosmonova-mark.png" alt="" className="h-8 w-8 shrink-0 object-contain" />
-            <span className="font-display text-[13px] font-medium tracking-[0.18em] text-ink">COSMONOVA</span>
+            <img src="/brand/cosmonova-wordmark.png" alt="" className="h-[13px] w-auto" />
           </a>
           <span className="hidden h-5 w-px bg-line-strong 2xl:block" aria-hidden="true" />
           <h1 className="sr-only whitespace-nowrap text-[13px] font-medium text-ink-2 2xl:not-sr-only">{config.app_title}</h1>
+          {/* Map / dashboard switch */}
+          <div className="relative ml-1 grid grid-cols-2 rounded-full border border-line bg-panel p-0.5" role="group" aria-label="View">
+            <span
+              aria-hidden="true"
+              className="cn-tab-indicator absolute top-0.5 bottom-0.5 left-0.5 w-[calc((100%-4px)/2)] rounded-full bg-raised-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+              style={{ transform: `translateX(${view === 'map' ? 0 : 100}%)` }}
+            />
+            {(
+              [
+                ['map', 'Map', MapIcon],
+                ['dashboard', 'Dashboard', LayoutDashboard],
+              ] as const
+            ).map(([v, label, Icon]) => (
+              <button
+                key={v}
+                type="button"
+                aria-pressed={view === v}
+                onClick={() => setView(v)}
+                className={`relative z-[1] flex items-center justify-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-medium ${
+                  view === v ? 'text-ink' : 'text-ink-3 hover:text-ink-2'
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Center Segmented Imagery Resolution Switcher */}
         <div
-          className="flex shrink-0 items-center whitespace-nowrap rounded-full border border-line bg-panel p-0.5"
+          className={`flex shrink-0 items-center whitespace-nowrap rounded-full border border-line bg-panel p-0.5 transition-[opacity,visibility] duration-200 ${view === 'dashboard' ? 'invisible opacity-0' : ''}`}
           role="group"
           aria-label="Map imagery resolution source"
         >
@@ -398,14 +484,14 @@ export default function App() {
           <div className="flex items-baseline gap-1.5">
             <span className="text-[11px] text-ink-3">Sites</span>
             <span className="font-mono text-[13px] font-semibold text-review">
-              {summary ? formatNumber(summary.candidate_change_sites_count) : '—'}
+              {shownSites !== undefined ? formatNumber(Math.round(shownSites)) : '—'}
             </span>
           </div>
           <div className="h-3.5 w-px bg-line" aria-hidden="true" />
           <div className="flex items-baseline gap-1.5">
             <span className="text-[11px] text-ink-3">Area</span>
             <span className="font-mono text-[13px] font-semibold text-ink">
-              {summary ? `${formatNumber(summary.candidate_change_total_area_ha, 1)} ha` : '—'}
+              {shownArea !== undefined ? `${formatNumber(shownArea, 1)} ha` : '—'}
             </span>
           </div>
           <div className="h-3.5 w-px bg-line" aria-hidden="true" />
@@ -456,18 +542,35 @@ export default function App() {
           <button
             type="button"
             onClick={() => setShowDemoGuide(true)}
+            aria-label="Open the walkthrough"
             className="flex h-8 items-center gap-1.5 whitespace-nowrap rounded-md border border-line bg-panel px-3 text-[12px] font-medium text-ink-2 hover:border-line-strong hover:text-ink"
           >
             <CirclePlay className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Walkthrough</span>
+            <span className="hidden 2xl:inline">Walkthrough</span>
           </button>
         </div>
       </header>
 
       {/* Workspace: map with floating panels */}
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
+        {view === 'dashboard' && (
+          <div className="cn-fade absolute inset-0 z-[700] bg-void">
+            <Dashboard
+              config={config}
+              analysis={analysis}
+              triage={triage}
+              thresholdLabel={`threshold ${params.prob_threshold.toFixed(2)}, MMU ${formatNumber(params.mmu_m2)} m²`}
+              onOpenSite={(id) => {
+                setView('map');
+                setActiveTab('top20');
+                handleSelectSite(id);
+              }}
+            />
+          </div>
+        )}
         {/* Map */}
-        <main className="relative min-w-0 flex-1">
+        <main className="relative isolate min-w-0 flex-1">
+          {loading && <div className="cn-scan-track z-[560]" role="progressbar" aria-label="Updating the review queue" />}
           <SwipeMap
             config={config}
             params={params}
@@ -492,7 +595,7 @@ export default function App() {
           {leftOpen ? (
             <aside
               aria-label="Segmentation and map controls"
-              className="cn-panel absolute top-3 bottom-3 left-3 z-[540] flex w-[280px] flex-col gap-3 overflow-y-auto rounded-xl p-3"
+              className={`cn-panel cn-reveal-left ${booted ? '' : 'cn-delay-1'} absolute top-3 bottom-3 left-3 z-[540] flex w-[280px] flex-col gap-3 overflow-y-auto rounded-xl p-3`}
             >
               {/* Live Segmentation Engine */}
               <section>
@@ -522,27 +625,15 @@ export default function App() {
                   ))}
                 </select>
 
-                {/* Change Probability Threshold */}
+                {/* Change threshold: set on the score distribution (drag, arrow keys or type a value) */}
                 <div className="mt-3">
-                  <div className="mb-1 flex items-center justify-between text-[12px]">
-                    <label htmlFor="threshold-slider" className="text-ink-2">
-                      Change threshold
-                    </label>
-                    <span className="font-mono font-medium text-ink">
-                      {params.prob_threshold.toFixed(2)}
-                    </span>
-                  </div>
-                  <input
-                    id="threshold-slider"
-                    type="range"
-                    min={0.15}
-                    max={0.85}
-                    step={0.01}
-                    value={params.prob_threshold}
-                    onChange={(e) => setParams({ ...params, prob_threshold: parseFloat(e.target.value) })}
-                    className="cn-slider"
-                  />
-                  {analysis && <ScoreHistogram bins={analysis.histogram} threshold={params.prob_threshold} />}
+                  {analysis && (
+                    <ScoreHistogram
+                      bins={analysis.histogram}
+                      threshold={params.prob_threshold}
+                      onChange={(v) => setParams((prev) => (prev ? { ...prev, prob_threshold: v } : prev))}
+                    />
+                  )}
                 </div>
 
                 {/* Bare-Soil / Agriculture Suppression */}
@@ -694,7 +785,7 @@ export default function App() {
                         type="checkbox"
                         checked={checked as boolean}
                         onChange={(e) => (setter as React.Dispatch<React.SetStateAction<boolean>>)(e.target.checked)}
-                        className="h-3.5 w-3.5 rounded accent-glint"
+                        className="cn-check"
                       />
                     </label>
                   ))}
@@ -734,7 +825,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setLeftOpen(true)}
-              className="cn-panel absolute top-3 left-3 z-[540] flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-medium text-ink hover:border-line-strong"
+              className="cn-panel cn-fade absolute top-3 left-3 z-[540] flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-medium text-ink hover:border-line-strong"
             >
               <SlidersHorizontal className="h-3.5 w-3.5 text-glint-strong" aria-hidden="true" />
               Controls
@@ -746,53 +837,42 @@ export default function App() {
         {rightOpen && (
           <aside
             aria-label="Review queue and diagnostic validation"
-            className="flex w-[368px] shrink-0 flex-col border-l border-line bg-panel"
+            className={`cn-reveal-right ${booted ? '' : 'cn-delay-2'} flex w-[368px] shrink-0 flex-col border-l border-line bg-panel`}
           >
             {/* Tabs */}
             <div className="shrink-0 border-b border-line p-2.5">
-              <div className="grid grid-cols-3 rounded-full border border-line bg-void p-0.5">
-                <button
-                  type="button"
-                  aria-pressed={activeTab === 'top20'}
-                  onClick={() => setActiveTab('top20')}
-                  className={`rounded-full py-1.5 text-[12px] font-medium ${
-                    activeTab === 'top20'
-                      ? 'bg-raised-2 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                      : 'text-ink-3 hover:text-ink-2'
-                  }`}
-                >
-                  Top 20
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={activeTab === 'queue'}
-                  onClick={() => setActiveTab('queue')}
-                  className={`rounded-full py-1.5 text-[12px] font-medium ${
-                    activeTab === 'queue'
-                      ? 'bg-raised-2 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                      : 'text-ink-3 hover:text-ink-2'
-                  }`}
-                >
-                  Queue ({summary?.candidate_change_sites_count ?? 0})
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={activeTab === 'validation'}
-                  onClick={() => setActiveTab('validation')}
-                  className={`rounded-full py-1.5 text-[12px] font-medium ${
-                    activeTab === 'validation'
-                      ? 'bg-raised-2 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                      : 'text-ink-3 hover:text-ink-2'
-                  }`}
-                >
-                  26-Pt
-                </button>
+              <div className="relative grid grid-cols-3 rounded-full border border-line bg-void p-0.5">
+                {/* Indicator slides to the active tab */}
+                <span
+                  aria-hidden="true"
+                  className="cn-tab-indicator absolute top-0.5 bottom-0.5 left-0.5 w-[calc((100%-4px)/3)] rounded-full bg-raised-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                  style={{ transform: `translateX(${['top20', 'queue', 'validation'].indexOf(activeTab) * 100}%)` }}
+                />
+                {(
+                  [
+                    ['top20', 'Top 20'],
+                    ['queue', `Queue (${summary?.candidate_change_sites_count ?? 0})`],
+                    ['validation', '26-Pt'],
+                  ] as ['top20' | 'queue' | 'validation', string][]
+                ).map(([tab, label]) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    aria-pressed={activeTab === tab}
+                    onClick={() => setActiveTab(tab)}
+                    className={`relative z-[1] rounded-full py-1.5 text-[12px] font-medium ${
+                      activeTab === tab ? 'text-ink' : 'text-ink-3 hover:text-ink-2'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
               </div>
             </div>
 
 
             {activeTab === 'top20' ? (
-              <div className="flex min-h-0 flex-1 flex-col">
+              <div className="cn-fade flex min-h-0 flex-1 flex-col">
                 <div className="shrink-0 border-b border-line p-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <div className="text-[12px] font-semibold text-ink">Monday-morning list: top 20</div>
@@ -866,6 +946,8 @@ export default function App() {
                               aria-pressed={t === val}
                               onClick={() => setTriageFor(site.site_id, val)}
                               className={`rounded-md border px-1 py-1 text-[10.5px] font-medium ${
+                                t === val && val !== 'pending' ? 'cn-confirm ' : ''
+                              }${
                                 t === val
                                   ? val === 'physical_change_confirmed'
                                     ? 'border-tier-a/50 bg-tier-a/15 text-tier-a-ink'
@@ -888,7 +970,7 @@ export default function App() {
                 </div>
               </div>
             ) : activeTab === 'queue' ? (
-              <div className="flex min-h-0 flex-1 flex-col">
+              <div className="cn-fade flex min-h-0 flex-1 flex-col">
                 {/* Pinned Site Detail Inspector Card */}
                 {selectedSite && (
                   <div className="shrink-0 border-b border-line bg-raised p-3.5">
@@ -1077,7 +1159,7 @@ export default function App() {
               </div>
             ) : (
               /* 26-POINT DIAGNOSTIC PANEL */
-              <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-3.5">
+              <div className="cn-fade flex min-h-0 flex-1 flex-col overflow-y-auto p-3.5">
                 <div className="grid grid-cols-2 gap-2">
                   {[
                     ['Supported detections', summary?.diag_supported_detections ?? 0, 'text-tier-a'],
@@ -1164,9 +1246,9 @@ export default function App() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="demo-modal-title"
-          className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="cn-fade fixed inset-0 z-[1000] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
         >
-          <div className="w-full max-w-xl rounded-xl border border-line-strong bg-panel p-5 shadow-2xl">
+          <div className="cn-pop w-full max-w-xl rounded-xl border border-line-strong bg-panel p-5 shadow-2xl">
             <div className="flex items-center justify-between">
               <h2 id="demo-modal-title" className="text-[15px] font-semibold tracking-tight text-ink">
                 Walkthrough: one minute through the tool

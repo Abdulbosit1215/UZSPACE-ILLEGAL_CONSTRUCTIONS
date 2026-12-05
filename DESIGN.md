@@ -36,14 +36,25 @@ Data colours (unchanged meaning from earlier versions, so screenshots in the REA
 
 ## Type
 
-One family, two widths, plus a code face:
+Two families plus a code face (swap them in `index.css` `@theme` and the Google Fonts link in `index.html`):
 
-- **Archivo** (variable, Google Fonts) for all UI text at normal width (`wdth 100`), 13px body, 11–12px labels, sentence case.
-- **Archivo Expanded** (`font-display`, `wdth 125`) for the COSMONOVA wordmark and display headings. The wide letterforms match the logo's lettering.
-- Numbers use Archivo's tabular figures (`font-mono` is mapped to Archivo with `tnum`), so KPIs and slider values don't shift while dragging.
+- **Manrope** for all UI text: 13px body, 11–12px labels, sentence case. Numbers use its tabular figures (`font-mono` is mapped to Manrope with `tnum`), so KPIs and slider values don't shift while dragging.
+- **Chakra Petch** (`font-display`) for headings and the dashboard's headline numbers. Its squared letterforms sit close to the COSMONOVA wordmark.
 - **IBM Plex Mono** (`font-code`, `<code>`) only for literal field values and IDs such as `requires_review` or `EPSG:32642`.
+- The header uses the logo's own wordmark image, not typed text.
 
-No all-caps labels except the COSMONOVA wordmark itself.
+No all-caps labels.
+
+## Controls
+
+- Checkboxes are two circles: an outer ring, and an inner dot that grows in when checked (`.cn-check`).
+- Segmented controls (view switch, tabs, Split/Before/After) have a sliding indicator (`.cn-tab-indicator`).
+- The change threshold is set on the score-distribution chart: drag, arrow keys (Shift for 0.05 steps), or type a value.
+- Scale bar: a thin ruler with end ticks and the label above, no box.
+
+## Dashboard
+
+`components/Dashboard.tsx`, opened from the Map / Dashboard switch in the header. It follows the current settings. Chart colours are in `brand.ts` (`VIZ`) and were checked with the dataviz palette validator on the dark panel surface: tiers A/B pass all-pairs, tier C is a deliberate gray and always labelled; the five 26-point categories pass the adjacent check in the order used. Single-series charts are neutral silver with the glint colour on hover. Every chart has hover tooltips and most have a data table.
 
 ## Brand assets
 

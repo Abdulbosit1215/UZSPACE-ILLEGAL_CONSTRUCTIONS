@@ -102,27 +102,30 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
     const p1El = p1.getContainer();
     if (!p2El || !p1El) return;
 
+    // Clip is always a rect() so a view change can animate it (see .cn-view-switching in index.css)
+    const size = map.getSize();
+    const nw = map.containerPointToLayerPoint([0, 0]);
+    const se = map.containerPointToLayerPoint([size.x, size.y]);
+    const rect = (left: number) => `rect(${nw.y}px, ${se.x}px, ${se.y}px, ${left}px)`;
+    p1El.style.opacity = '1';
+
     if (compareViewRef.current === 'p1') {
-      p1El.style.opacity = '1';
+      // "After" wipes away to the right and fades out
       p2El.style.opacity = '0';
-      p2El.style.clip = '';
+      p2El.style.clip = rect(se.x);
       return;
     }
     if (compareViewRef.current === 'p2') {
-      p1El.style.opacity = '0';
+      // "After" wipes across to cover the whole map
       p2El.style.opacity = '1';
-      p2El.style.clip = '';
+      p2El.style.clip = rect(nw.x);
       return;
     }
 
-    p1El.style.opacity = '1';
     p2El.style.opacity = '1';
-    const size = map.getSize();
     const splitX = Math.round((swipePctRef.current / 100) * size.x);
-    const nw = map.containerPointToLayerPoint([0, 0]);
-    const se = map.containerPointToLayerPoint([size.x, size.y]);
     const clipLeft = map.containerPointToLayerPoint([splitX, 0]).x;
-    p2El.style.clip = `rect(${nw.y}px, ${se.x}px, ${se.y}px, ${clipLeft}px)`;
+    p2El.style.clip = rect(clipLeft);
   }, []);
 
   // Initialize Leaflet map once with zoom up to 19 for razor-sharp 0.31m sub-meter tiles
@@ -240,6 +243,23 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
     updateClip();
   }, [config, imageryMode, updateClip]);
 
+  // Animate the layer clip and opacity only while the view mode changes, so dragging the divider stays instant
+  const firstViewRef = useRef(true);
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    if (firstViewRef.current) {
+      firstViewRef.current = false;
+      return;
+    }
+    el.classList.add('cn-view-switching');
+    const id = window.setTimeout(() => el.classList.remove('cn-view-switching'), 460);
+    return () => {
+      window.clearTimeout(id);
+      el.classList.remove('cn-view-switching');
+    };
+  }, [compareView]);
+
   // Keep clip synchronized with swipePct and compareView
   useEffect(() => {
     updateClip();
@@ -341,6 +361,31 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
     layer.addTo(map);
     polyLayerRef.current = layer;
   }, [geojson, showPolygons, selectedSiteId, onSelectSite]);
+
+  // Orbit ring that settles onto the selected site (echoes the COSMONOVA ring); re-plays on each new selection
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !geojson || !selectedSiteId || !showPolygons) return;
+    const feature = geojson.features.find(
+      (f) => (f.properties as Partial<ReviewSite> | null)?.site_id === selectedSiteId
+    );
+    if (!feature) return;
+    const center = L.geoJSON(feature).getBounds().getCenter();
+    const size = 52;
+    const marker = L.marker(center, {
+      interactive: false,
+      keyboard: false,
+      icon: L.divIcon({
+        className: 'cn-orbit-marker',
+        html: '<span class="cn-orbit-ring"></span><span class="cn-orbit-satellite"></span>',
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
+      }),
+    }).addTo(map);
+    return () => {
+      map.removeLayer(marker);
+    };
+  }, [geojson, selectedSiteId, showPolygons]);
 
   // 26 Validation diagnostic markers
   useEffect(() => {
@@ -508,10 +553,15 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
           )}
 
           <div
-            className="flex items-center rounded-full border border-line bg-void p-0.5"
+            className="relative grid grid-cols-3 items-center rounded-full border border-line bg-void p-0.5"
             role="group"
             aria-label="Comparison view mode"
           >
+            <span
+              aria-hidden="true"
+              className="cn-tab-indicator absolute top-0.5 bottom-0.5 left-0.5 w-[calc((100%-4px)/3)] rounded-full bg-raised-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+              style={{ transform: `translateX(${['swipe', 'p1', 'p2'].indexOf(compareView) * 100}%)` }}
+            />
             {(
               [
                 ['swipe', 'Split'],
@@ -524,10 +574,8 @@ export const SwipeMap: React.FC<SwipeMapProps> = ({
                 type="button"
                 aria-pressed={compareView === view}
                 onClick={() => onChangeCompareView(view)}
-                className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
-                  compareView === view
-                    ? 'bg-raised-2 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                    : 'text-ink-3 hover:text-ink-2'
+                className={`relative z-[1] rounded-full px-2.5 py-1 text-[11px] font-medium ${
+                  compareView === view ? 'text-ink' : 'text-ink-3 hover:text-ink-2'
                 }`}
               >
                 {lbl}

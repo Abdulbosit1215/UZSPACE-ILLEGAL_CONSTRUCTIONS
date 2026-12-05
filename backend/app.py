@@ -196,6 +196,15 @@ def health() -> dict:
     }
 
 
+@app.get("/api/audit")
+def audit_summary() -> dict:
+    """Precision-at-k of the default ranked queue from audit/ (AI visual labels, not expert labels)."""
+    path = get_paths().project_root / "audit" / "precision_at_k_spring.json"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="audit/precision_at_k_spring.json not found")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 @app.get("/api/config")
 def get_config() -> dict:
     engine, _ = _require_ready()
